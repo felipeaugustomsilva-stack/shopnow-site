@@ -95,6 +95,56 @@
   var ANDROID = 'https://play.google.com/store/apps/details?id=com.felipeamsilva.meuappcompras&referrer=' + encodeURIComponent('t=' + TOKEN);
   var NOMES = { mercadolivre: 'Mercado Livre', amazon: 'Amazon', shopee: 'Shopee', magalu: 'Magalu', kalunga: 'Kalunga', carrefour: 'Carrefour', shopper: 'Shopper', paodeacucar: 'Pão de Açúcar', atacadao: 'Atacadão', spani: 'Spani', sonda: 'Sonda' };
 
+
+  // Contador de campanha (2026-11-22). Manda ao registrarAcessoBaixar so o que o contrato aceita: pagina, tipo, loja, c (origemTipo),
+  // k (so "escolar"), u (slug; a funcao confere na tabela fechada) e, na /lista/, o HASH derivado do token (nunca o token).
+  // Sem cookie nem armazenamento no aparelho; falha em silencio; nunca bloqueia nada. Em localhost so conta com ?api=http://127.0.0.1:PORTA.
+  var CONTADOR = (function (pagina) {
+    var ENDPOINT = 'https://southamerica-east1-meu-app-compras.cloudfunctions.net/registrarAcessoBaixar';
+    var URL_CONTADOR = '';
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      URL_CONTADOR = /^http:\/\/(localhost|127\.0\.0\.1):\d{2,5}$/.test(params.get('api') || '') ? params.get('api') + '/registrarAcessoBaixar' : '';
+    } else if (/^(www\.)?shopnowapp\.com\.br$/.test(location.hostname)) URL_CONTADOR = ENDPOINT;
+    var u = (params.get('u') || '').toLowerCase();
+    var c = params.get('c') || '';
+    var base = { pagina: pagina };
+    if (c === 'influenciadora' || c === 'escola' || c === 'grupo') base.origemTipo = c;
+    if (params.get('k') === 'escolar') base.campanha = 'escolar';
+    if (/^[a-z0-9-]{1,40}$/.test(u)) base.conteudo = u;
+    var link = '';
+    function enviar(tipo, loja) {
+      if (!URL_CONTADOR) return;
+      try {
+        var o = { pagina: base.pagina, tipo: tipo };
+        if (base.origemTipo) o.origemTipo = base.origemTipo;
+        if (base.campanha) o.campanha = base.campanha;
+        if (base.conteudo) o.conteudo = base.conteudo;
+        if (loja) o.loja = loja;
+        if (link) o.link = link;
+        var corpo = JSON.stringify(o);
+        try { if (navigator.sendBeacon && navigator.sendBeacon(URL_CONTADOR, corpo)) return; } catch (e) {}
+        fetch(URL_CONTADOR, { method: 'POST', body: corpo, keepalive: true, mode: 'no-cors', credentials: 'omit' }).catch(function () {});
+      } catch (e) {}
+    }
+    // SHA-256("shopnow-lista-v1:" + token), 12 hex: o mesmo calculo de functions/src/observabilidade/link-hash.ts.
+    function hashDoToken(token) {
+      try {
+        if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve('');
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode('shopnow-lista-v1:' + token)).then(function (b) {
+          return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 12);
+        }, function () { return ''; });
+      } catch (e) { return Promise.resolve(''); }
+    }
+    return {
+      visita: function (token) {
+        if (!token) return enviar('visita');
+        hashDoToken(token).then(function (h) { link = h; enviar('visita'); });
+      },
+      clique: function (loja) { enviar('clique', loja); },
+      automatico: function (loja) { enviar('automatico', loja); }
+    };
+  })('lista');
+
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto != null) e.textContent = texto; return e; }
   function mostrar(qual) {
@@ -120,9 +170,13 @@
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var android = !ios && /Android/.test(ua);
     var btn = $('montar');
-    if (ios) { btn.href = IOS; btn.addEventListener('click', function () { copiar(LINK, 'Link copiado. Cole no app depois de instalar.'); }); }
-    else if (android) { btn.href = ANDROID; }
-    else { btn.href = '/baixar/'; $('lojas').hidden = false; $('loja-ios').href = IOS; $('loja-android').href = ANDROID; }
+    if (ios) { btn.href = IOS; btn.addEventListener('click', function () { CONTADOR.clique('ios'); copiar(LINK, 'Link copiado. Cole no app depois de instalar.'); }); }
+    else if (android) { btn.href = ANDROID; btn.addEventListener('click', function () { CONTADOR.clique('android'); }); }
+    else {
+      btn.href = '/baixar/'; $('lojas').hidden = false; $('loja-ios').href = IOS; $('loja-android').href = ANDROID;
+      $('loja-ios').addEventListener('click', function () { CONTADOR.clique('ios'); });
+      $('loja-android').addEventListener('click', function () { CONTADOR.clique('android'); });
+    }
   }
 
   function desenhar(l) {
@@ -189,6 +243,7 @@
   $('copiar').addEventListener('click', function () { copiar(LINK, 'Link copiado'); });
   $('copiar-codigo').addEventListener('click', function () { if (codigo) copiar(codigo, 'Código copiado'); });
 
+  if (TOKEN_OK) CONTADOR.visita(TOKEN);
   carregar();
 })();
 </script>
