@@ -119,13 +119,17 @@ var ShopNowBaixar = (function () {
     crm: { ct: 'crm', src: 'crm', med: 'crm' },
     push: { ct: 'push', src: 'push', med: 'push' },
     email: { ct: 'email', src: 'email', med: 'email' },
+    influenciadora: { ct: 'influenciadora', src: 'influenciadora', med: 'social' },
     site: { ct: 'site', src: 'site', med: 'site' }
   };
-  var CAMPANHAS = ['presentes-lancamento', 'radar-bf', 'cesta', 'cesta-ml', 'lista-casa', 'versao', 'perfil'];
+  var CAMPANHAS = ['presentes-lancamento', 'radar-bf', 'cesta', 'cesta-ml', 'lista-casa', 'versao', 'escolar', 'perfil'];
+  // Grafias aceitas no lugar de um canal; o contador ainda recebe o valor original em canalPedido.
+  var ALIAS = { influencer: 'influenciadora' };
 
   function canal(search) {
     var c = new URLSearchParams(search).get('c');
     c = c ? c.trim().toLowerCase() : '';
+    if (Object.prototype.hasOwnProperty.call(ALIAS, c)) c = ALIAS[c];
     return Object.prototype.hasOwnProperty.call(CANAIS, c) ? c : 'site';
   }
 
