@@ -274,6 +274,7 @@ h1{font-size:clamp(38px,5.4vw,60px);line-height:1.04;font-weight:800;letter-spac
     <h1 id="h1">Coletas anteriores</h1>
   </div>
   <nav class="arq-nav" aria-label="Coletas por data">
+    <a href="#semana-24">24/11 · Cesta de Sexta</a>
     <a href="#semana-17">17/11 · Cesta de Sexta</a>
     <a href="#cesta-11">11/11 · Cesta de Sexta</a>
     <a href="#presentes">30/10 a 02/11 · Presentes</a>
@@ -281,6 +282,15 @@ h1{font-size:clamp(38px,5.4vw,60px);line-height:1.04;font-weight:800;letter-spac
   </nav>
 </section>
 
+<section id="semana-24" class="w sec" aria-labelledby="s24-t" hidden>
+  <h2 id="s24-t" class="h2">Cesta de Sexta · coleta de 24/11</h2>
+  <p class="eyebrow" id="s24-eyebrow"></p>
+  <div class="cs-hero sm-dest" id="s24-destaque"></div>
+  <h3 class="cs-inc-t" style="margin-top:8px">Menor total por categoria</h3>
+  <div class="sm-cats" id="s24-cats"></div>
+  <div class="mlbox" style="margin-top:8px"><h3 id="s24-mlt" style="font-size:20px;font-weight:800;line-height:1.2"></h3><ul class="mllista" id="s24-ml"></ul><a data-mercado="mercadolivre" id="s24-ml-link" href="https://meli.la/1vTcrqP" target="_blank" rel="sponsored noopener">Ver cesta no Mercado Livre</a></div>
+  <p class="sm-rodape" id="s24-rodape"></p>
+</section>
 <section id="semana-17" class="w sec" aria-labelledby="s17-t" hidden>
   <h2 id="s17-t" class="h2">Cesta de Sexta · coleta de 17/11</h2>
   <p class="eyebrow" id="s17-eyebrow"></p>
@@ -1669,6 +1679,25 @@ function renderPresentes(lista, aviso){
 renderPresentes(PRESENTES, AVISO_AFILIADO);
 </script>
 <script src="../semana.js"></script>
+<script>
+(function(){
+  'use strict';
+  var S = window.ShopNowSemana, $ = function(id){ return document.getElementById(id); };
+  fetch('../dados/semana-2026-11-24.json').then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function(t){
+    var r = S.ler(t); if (r.erros.length) throw new Error(r.erros.join(' | '));
+    var d = r.dados, x = d.destaque, q = S.dm(d.coleta), esc = S.esc, brl = S.brl, m = S.ml(d);
+    $('s24-eyebrow').textContent = 'Coleta de ' + q + ' · ' + d.regiao + (d.frete ? ' · ' + d.frete : '');
+    $('s24-destaque').innerHTML = '<p class="cs-rot">Mesmo ' + esc(x.item) + '</p>' +
+      '<div class="sm-par"><div><small>' + esc(x.a.mercado) + '</small><b>' + brl(x.a.preco) + '</b></div><span class="x" aria-hidden="true">×</span>' +
+      '<div><small>' + esc(x.b.mercado) + '</small><b>' + brl(x.b.preco) + '</b></div></div>' +
+      '<p class="cs-quando">Menor valor coletado em ' + q + ' em cada mercado</p>';
+    $('s24-cats').innerHTML = S.categorias(d);
+    $('s24-mlt').textContent = m.titulo; $('s24-ml').innerHTML = m.lista; $('s24-ml-link').href = d.mercado_livre.link;
+    $('s24-rodape').textContent = S.rodape(d);
+    $('semana-24').hidden = false;
+  }).catch(function(e){ console.error('[arquivo 24/11] ' + e.message); });
+})();
+</script>
 <script>
 (function(){
   'use strict';

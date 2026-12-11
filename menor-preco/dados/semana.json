@@ -1,85 +1,208 @@
 {
   "versao": 2,
-  "coleta": "2026-11-24",
+  "coleta": "2026-12-09",
   "regiao": "Bela Vista, São Paulo",
   "frete": "sem frete",
   "destaque": {
-    "item": "café Pilão 500 g",
-    "a": { "mercado": "Atacadão", "preco": 21.90 },
-    "b": { "mercado": "Pão de Açúcar", "preco": 38.99 }
+    "item": "Omo 3 L",
+    "a": {
+      "mercado": "Sonda",
+      "preco": 38.98
+    },
+    "b": {
+      "mercado": "Shopper",
+      "preco": 54.99
+    }
   },
   "categorias": [
     {
-      "nome": "Mercearia",
+      "nome": "Cesta A",
       "varejo": {
-        "itens": ["Feijão Camil 1 kg", "Açúcar União 1 kg", "Azeite Gallo 500 ml", "Óleo Soya 900 ml"],
+        "itens": [
+          "Arroz Camil 5 kg",
+          "Açúcar União 1 kg",
+          "Leite UHT Piracanjuba 1 L",
+          "Detergente Ypê neutro 500 ml",
+          "Manteiga Aviação 200 g",
+          "Omo 3 L",
+          "Azeite Gallo 500 ml",
+          "Atum Gomes da Costa 170 g"
+        ],
         "mercados": [
-          { "mercado": "Carrefour", "total": 49.35 },
-          { "mercado": "Mercado Livre", "total": 54.25 },
-          { "mercado": "Pão de Açúcar", "total": 57.46 },
-          { "mercado": "Shopper", "total": 66.87 }
+          {
+            "mercado": "Carrefour",
+            "total": 146.42
+          },
+          {
+            "mercado": "Mercado Livre",
+            "total": 174.12
+          },
+          {
+            "mercado": "Shopper",
+            "total": 176.43
+          }
         ]
       },
       "atacado": {
-        "itens": ["Arroz Camil 5 kg", "Feijão Camil 1 kg", "Café Pilão 500 g", "Ovos 12 un", "Açúcar União 1 kg", "Azeite Gallo 500 ml", "Óleo Soya 900 ml"],
+        "itens": [
+          "Açúcar União 1 kg",
+          "Ovos brancos 12 un",
+          "Azeite Gallo 500 ml"
+        ],
         "mercados": [
-          { "mercado": "Atacadão", "total": 102.87 },
-          { "mercado": "Spani", "total": 108.42 }
+          {
+            "mercado": "Atacadão",
+            "total": 39.84
+          },
+          {
+            "mercado": "Spani",
+            "total": 41.78
+          }
         ]
       }
     },
     {
-      "nome": "Limpeza",
+      "nome": "Cesta B",
       "varejo": {
-        "itens": ["Omo 3 L", "Veja 500 ml", "Limpol 500 ml"],
+        "itens": [
+          "Arroz Camil 5 kg",
+          "Café Pilão 500 g",
+          "Açúcar União 1 kg",
+          "Omo 3 L",
+          "Azeite Gallo 500 ml",
+          "Amaciante Comfort 1 L",
+          "Feijão Camil 1 kg"
+        ],
         "mercados": [
-          { "mercado": "Mercado Livre", "total": 42.64 },
-          { "mercado": "Sonda", "total": 52.89 },
-          { "mercado": "Carrefour", "total": 61.07 },
-          { "mercado": "Shopper", "total": 65.37 }
+          {
+            "mercado": "Mercado Livre",
+            "total": 157.38
+          },
+          {
+            "mercado": "Carrefour",
+            "total": 172.04
+          },
+          {
+            "mercado": "Sonda",
+            "total": 180.49
+          }
         ]
       },
       "atacado": {
-        "itens": ["Detergente Ypê", "Veja", "Água sanitária Ypê 2 L", "Limpol"],
-        "mercados": [
-          { "mercado": "Atacadão", "total": 17.71 },
-          { "mercado": "Spani", "total": 18.30 }
-        ]
-      }
-    },
-    {
-      "nome": "Higiene",
-      "varejo": {
-        "itens": ["Papel higiênico Neve 12 rolos", "Sabonete Dove 90 g"],
-        "mercados": [
-          { "mercado": "Pão de Açúcar", "total": 35.78 },
-          { "mercado": "Shopper", "total": 42.69 }
-        ]
-      },
-      "atacado": {
-        "itens": ["Papel higiênico Neve 12 rolos", "Colgate Máxima Proteção 90 g"],
-        "mercados": [
-          { "mercado": "Spani", "total": 23.79 },
-          { "mercado": "Atacadão", "total": 30.38 }
-        ]
+        "itens": [],
+        "mercados": []
       }
     }
   ],
   "mercado_livre": {
     "link": "https://meli.la/1vTcrqP",
+    "total_itens_cesta": 30,
     "itens": [
-      { "nome": "Omo 3 L", "preco": 32.99, "link": "https://www.mercadolivre.com.br/sabao-liquido-omo-lavagem-perfeita-3l/p/MLB17001015" },
-      { "nome": "Azeite Gallo 500 ml", "preco": 27.19, "link": "https://www.mercadolivre.com.br/azeite-de-oliva-gallo-500-ml-extra-virgem/p/MLB18405766" },
-      { "nome": "Veja Multiuso 500 ml", "preco": 4.84, "link": "https://www.mercadolivre.com.br/limpador-multiuso-veja-o-original-classico-500ml-oferta/p/MLB28372883" },
-      { "nome": "Feijão Camil 1 kg", "preco": 7.59, "link": "https://www.mercadolivre.com.br/feijao-carioca-tipo-1-1kg-camil/p/MLB18390354" }
+      {
+        "nome": "Arroz Camil 5 kg",
+        "preco": 30.88,
+        "link": "https://www.mercadolivre.com.br/arroz-branco-tipo-1-camil-longo-pacote-5-kg-sem-gluten/p/MLB18305812"
+      },
+      {
+        "nome": "Café Pilão 500 g",
+        "preco": 26.99,
+        "link": "https://www.mercadolivre.com.br/cafe-pilao-tradicional-embalado-a-vacuo-500g/up/MLBU3997013711"
+      },
+      {
+        "nome": "Papel higiênico Neve Toque de Seda 12 rolos",
+        "preco": 38.4,
+        "link": "https://www.mercadolivre.com.br/papel-higienico-toque-de-seda-leve-12-unidades-neve/p/MLB16084467"
+      },
+      {
+        "nome": "Açúcar União 1 kg",
+        "preco": 11.84,
+        "link": "https://www.mercadolivre.com.br/acucar-refinado-uniao-pacote-1kg-branco/p/MLB18312051"
+      },
+      {
+        "nome": "Leite UHT Piracanjuba 1 L",
+        "preco": 11.98,
+        "link": "https://www.mercadolivre.com.br/leite-uht-integral-piracanjuba-com-tampa-1l/p/MLB18310925"
+      },
+      {
+        "nome": "Coca-Cola 2 L",
+        "preco": 14.98,
+        "link": "https://www.mercadolivre.com.br/refrigerante-coca-cola-original-garrafa-2l/p/MLB18306190"
+      },
+      {
+        "nome": "Detergente Ypê Clear 500 ml (similar)",
+        "preco": 19.0,
+        "link": "https://www.mercadolivre.com.br/detergente-liquido-ype-clear-500ml/p/MLB24044183"
+      },
+      {
+        "nome": "Manteiga Aviação 200 g",
+        "preco": 25.9,
+        "link": "https://www.mercadolivre.com.br/manteiga-de-primeira-qualidade-com-sal-aviacao-lata-200g/p/MLB18305277"
+      },
+      {
+        "nome": "Macarrão Renata sem glúten 500 g (similar)",
+        "preco": 8.95,
+        "link": "https://www.mercadolivre.com.br/macarrao-de-milho-e-arroz-espaguete-8-sem-gluten-renata-pacote-500g/p/MLB18307286"
+      },
+      {
+        "nome": "Omo 3 L",
+        "preco": 35.25,
+        "link": "https://www.mercadolivre.com.br/sabao-liquido-omo-lavagem-perfeita-3l/p/MLB17001015"
+      },
+      {
+        "nome": "Azeite Gallo 500 ml",
+        "preco": 25.43,
+        "link": "https://www.mercadolivre.com.br/azeite-de-oliva-gallo-500-ml-extra-virgem/p/MLB18405766"
+      },
+      {
+        "nome": "Amaciante Comfort 1 L",
+        "preco": 17.99,
+        "link": "https://www.mercadolivre.com.br/amaciante-concentrado-comfort-frescor-intenso-1-l/p/MLB16086126"
+      },
+      {
+        "nome": "Atum Gomes da Costa 170 g",
+        "preco": 13.84,
+        "link": "https://www.mercadolivre.com.br/atum-solido-em-oleo-170g-gomes-da-costa/p/MLB18363625"
+      },
+      {
+        "nome": "Café Três Corações em cápsulas (similar)",
+        "preco": 14.9
+      },
+      {
+        "nome": "Sucrilhos Kellogg's 240 g",
+        "preco": 19.0,
+        "link": "https://www.mercadolivre.com.br/cereal-sucrilhos-kelloggs-original-240g/p/MLB50546839"
+      },
+      {
+        "nome": "Absorvente Always 8 un",
+        "preco": 8.99,
+        "link": "https://www.mercadolivre.com.br/absorvente-always-basico-suave-cabas-c8-un/up/MLBU4417842864"
+      },
+      {
+        "nome": "Condicionador Elseve Color Vive (similar)",
+        "preco": 43.55,
+        "link": "https://www.mercadolivre.com.br/condicionador-loreal-elseve-color-vive-400ml/p/MLB19505719"
+      },
+      {
+        "nome": "Feijão Camil 1 kg",
+        "preco": 9.0,
+        "link": "https://www.mercadolivre.com.br/feijao-carioca-tipo-1-1kg-camil/p/MLB18390354"
+      },
+      {
+        "nome": "Milho de pipoca Yoki 500 g",
+        "preco": 19.0,
+        "link": "https://www.mercadolivre.com.br/milho-para-pipoca-tipo-1-yoki-premium-pacote-500g/p/MLB18312021"
+      }
     ]
   },
   "caiu": {
-    "de": "2026-11-17",
+    "de": "2026-11-24",
     "itens": [
-      { "item": "Café Pilão 500 g", "mercado": "Atacadão", "de": 27.90, "para": 21.90 },
-      { "item": "Papel Neve 12 rolos", "mercado": "Carrefour", "de": 32.39, "para": 27.19 },
-      { "item": "Omo 3 L", "mercado": "Sonda", "de": 50.48, "para": 42.98 }
+      {
+        "item": "Omo 3 L",
+        "mercado": "Sonda",
+        "de": 42.98,
+        "para": 38.98
+      }
     ]
   }
 }
