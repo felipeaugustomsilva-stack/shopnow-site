@@ -6,7 +6,8 @@
         "components": [
           { "/": "/lista/*" },
           { "/": "/escola/*" },
-          { "/": "/abrir/lista/*" }
+          { "/": "/abrir/lista/*" },
+          { "/": "/abrir/divisao/*" }
         ]
       }
     ]
