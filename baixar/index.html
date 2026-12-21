@@ -89,7 +89,7 @@
     width: 100%; margin-top: 0.4rem; padding: 0.6rem; font: inherit; font-size: 0.85rem;
     color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
   }
-  .copiar input[hidden], .nav-aviso[hidden] { display: none; }
+  .copiar input[hidden], .nav-aviso[hidden], .btn[hidden] { display: none; }
   .nav-aviso { text-align: center; font-size: 0.88rem; color: var(--text-2); margin-top: 1rem; }
 
   .pontos { list-style: none; margin-top: 2rem; display: grid; gap: 0.75rem; }
@@ -120,6 +120,7 @@
 
       <div class="acoes" id="acoes">
         <a class="btn" id="btn-ios" data-loja="ios" href="https://apps.apple.com/app/apple-store/id6802871488?pt=129324162&amp;ct=site&amp;mt=8">Baixar na App Store</a>
+        <a class="btn menor" id="btn-ja-instalei" hidden href="#">Já instalei: abrir o ShopNow</a>
         <a class="btn" id="btn-android" data-loja="android" href="https://play.google.com/store/apps/details?id=com.felipeamsilva.meuappcompras&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsite%26utm_campaign%3Dperfil">Baixar no Google Play</a>
         <div class="copiar" id="copiar" hidden>
           <button type="button" id="btn-copiar">Não abriu? Copiar link</button>
@@ -213,6 +214,13 @@ var ShopNowBaixar = (function () {
     };
   }
 
+  // Campanha de indicacao (spec 2026-12-20, D5): no iPhone a App Store nao leva o codigo; depois de instalar, o 2o passo
+  // abre o app pelo esquema com o codigo (o app guarda ate o cadastro). Link do mesmo dominio nao abriria o app.
+  function abrirIndicacao(c, u, destaque) {
+    if (c !== 'indicacao' || destaque !== 'ios') return '';
+    return /^ind-[a-km-np-z2-9]{6}$/.test(u) ? 'meuappcompras:///abrir/indicacao/?u=' + u : '';
+  }
+
   // destaque: 'ios' | 'android' | 'ambos'; navegador interno: Instagram ou Facebook
   function detectar(ua, toques) {
     ua = ua || '';
@@ -283,7 +291,7 @@ var ShopNowBaixar = (function () {
     } catch (e) {}
   }
 
-  return { canal: canal, campanha: campanha, conteudo: conteudo, links: links, detectar: detectar, copiar: copiar, pedido: pedido, corpoAcesso: corpoAcesso, enviar: enviar };
+  return { canal: canal, campanha: campanha, conteudo: conteudo, links: links, abrirIndicacao: abrirIndicacao, detectar: detectar, copiar: copiar, pedido: pedido, corpoAcesso: corpoAcesso, enviar: enviar };
 })();
 /* DETECCAO-FIM */
 
@@ -304,6 +312,12 @@ var ShopNowBaixar = (function () {
     if (det.destaque === 'ios') { bIos.className = 'btn maior'; bAnd.className = 'btn menor'; }
     else if (det.destaque === 'android') { bAnd.className = 'btn maior'; bIos.className = 'btn menor'; }
     if (det.interno) document.getElementById('nav-aviso').hidden = false;
+    var jaInstalei = ShopNowBaixar.abrirIndicacao(c, u, det.destaque);
+    if (jaInstalei) {
+      var bJa = document.getElementById('btn-ja-instalei');
+      bJa.setAttribute('href', jaInstalei);
+      bJa.hidden = false;
+    }
 
     // Contador agregado (visita no carregamento, toque no botao da loja). Sem cookie nem armazenamento.
     var ENDPOINT = 'https://southamerica-east1-meu-app-compras.cloudfunctions.net/registrarAcessoBaixar';

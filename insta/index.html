@@ -157,6 +157,13 @@ var ShopNowBaixar = (function () {
     };
   }
 
+  // Campanha de indicacao (spec 2026-12-20, D5): no iPhone a App Store nao leva o codigo; depois de instalar, o 2o passo
+  // abre o app pelo esquema com o codigo (o app guarda ate o cadastro). Link do mesmo dominio nao abriria o app.
+  function abrirIndicacao(c, u, destaque) {
+    if (c !== 'indicacao' || destaque !== 'ios') return '';
+    return /^ind-[a-km-np-z2-9]{6}$/.test(u) ? 'meuappcompras:///abrir/indicacao/?u=' + u : '';
+  }
+
   // destaque: 'ios' | 'android' | 'ambos'; navegador interno: Instagram ou Facebook
   function detectar(ua, toques) {
     ua = ua || '';
@@ -227,7 +234,7 @@ var ShopNowBaixar = (function () {
     } catch (e) {}
   }
 
-  return { canal: canal, campanha: campanha, conteudo: conteudo, links: links, detectar: detectar, copiar: copiar, pedido: pedido, corpoAcesso: corpoAcesso, enviar: enviar };
+  return { canal: canal, campanha: campanha, conteudo: conteudo, links: links, abrirIndicacao: abrirIndicacao, detectar: detectar, copiar: copiar, pedido: pedido, corpoAcesso: corpoAcesso, enviar: enviar };
 })();
 /* DETECCAO-FIM */
 
