@@ -109,7 +109,6 @@
   ],
   "mercado_livre": {
     "link": "https://meli.la/1vTcrqP",
-    "total_itens_cesta": 30,
     "itens": [
       {
         "nome": "Cerveja Heineken long neck 330 ml",
@@ -130,11 +129,6 @@
         "nome": "Café Pilão 500 g",
         "preco": 15.9,
         "link": "https://www.mercadolivre.com.br/cafe-pilao-torrado-e-moido-tradicional-vacuo-500g/p/MLB2133846702"
-      },
-      {
-        "nome": "Leite UHT Piracanjuba 1 L",
-        "preco": 8.0,
-        "link": "https://www.mercadolivre.com.br/leite-uht-integral-piracanjuba-1l/p/MLB18310846"
       },
       {
         "nome": "Água mineral com gás Minalba 510 ml",
@@ -200,11 +194,6 @@
         "nome": "Extrato de tomate Elefante 300 g",
         "preco": 13.99,
         "link": "https://www.mercadolivre.com.br/elefante-extrato-de-tomate-pote-300g/up/MLBU6286766327"
-      },
-      {
-        "nome": "Feijão Camil 1 kg",
-        "preco": 8.0,
-        "link": "https://www.mercadolivre.com.br/feijao-carioca-camil-1kg/up/MLBU3424418091"
       },
       {
         "nome": "Guardanapo Snob folha dupla 50 un",
