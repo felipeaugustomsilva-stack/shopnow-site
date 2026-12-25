@@ -379,7 +379,7 @@ footer.w a.arq{color:var(--tx3);font-weight:500}
     $('sm-ml-link').href = d.mercado_livre.link;
     $('mercado-livre').hidden = false;
     var az = S.amazon(d);
-    if (az) { $('sm-az').innerHTML = az.lista; $('sm-az').hidden = !az.lista; $('sm-az-link').href = az.link; $('amazon').hidden = false; }
+    if (az) { $('sm-az').innerHTML = az.lista; $('sm-az').hidden = !az.lista; if (az.link) $('sm-az-link').href = az.link; else $('sm-az-link').remove(); $('amazon').hidden = false; }
     $('sm-rodape').textContent = S.rodape(d);
     $('sm-rodape-sec').hidden = false;
     /* âncora: a seção só existe depois do carregamento; se a URL já veio com #mercado-livre ou #ml-baratos, rola até ela */

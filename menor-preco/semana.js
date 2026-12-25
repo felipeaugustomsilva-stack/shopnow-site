@@ -56,14 +56,16 @@
       if (d.versao === 1 && ml.total_itens_cesta === undefined) erros.push('mercado_livre.total_itens_cesta obrigatório na versao 1');
       if (!/^https:\/\//.test(String(ml.link))) erros.push('mercado_livre.link precisa ser https');
     }
-    /* amazon (opcional): {link, itens[{nome, link?}]}. Sem preço: o programa de associados não deixa publicar preço digitado à mão. */
+    /* amazon (opcional): {link?, itens[{nome, link?}]}; sem link geral, todo item precisa do seu. Sem preço: o programa de associados não deixa publicar preço digitado à mão. */
     if (d.amazon !== undefined) {
       var az = d.amazon, AZ = /^https:\/\/((www\.)?amazon\.com\.br|amzn\.to|link\.amazon)\//;
-      if (!az || !AZ.test(String(az.link))) erros.push('amazon.link precisa ser um link https da Amazon');
+      if (!az || (az.link !== undefined && !AZ.test(String(az.link)))) erros.push('amazon.link precisa ser um link https da Amazon');
       if (!az || !Array.isArray(az.itens)) erros.push('amazon.itens precisa ser uma lista (pode ser vazia)');
+      else if (az.link === undefined && !az.itens.length) erros.push('amazon sem link geral e sem itens');
       else az.itens.forEach(function (it, i) {
         if (!it || typeof it.nome !== 'string' || !it.nome) erros.push('amazon.itens[' + i + '] sem nome');
         else if (it.link !== undefined && !AZ.test(String(it.link))) erros.push('amazon.itens[' + i + '].link precisa ser um link https da Amazon');
+        if (az.link === undefined && it && it.link === undefined) erros.push('amazon.itens[' + i + '] sem link (e não há link geral)');
         if (it && it.preco !== undefined) erros.push('amazon.itens[' + i + '] não pode ter preco');
       });
     }

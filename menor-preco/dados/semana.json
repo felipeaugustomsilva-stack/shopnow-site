@@ -277,5 +277,25 @@
         "para": 3.69
       }
     ]
+  },
+  "amazon": {
+    "itens": [
+      {
+        "nome": "Canetas Stabilo Re-Liner, 5 cores",
+        "link": "https://link.amazon/B0gUkrreF"
+      },
+      {
+        "nome": "Lápis de cor Tris Mega Soft Duplo, 24 cores",
+        "link": "https://link.amazon/B009XNA8M"
+      },
+      {
+        "nome": "Estojo escolar completo Faber-Castell Pets, Gato",
+        "link": "https://link.amazon/B09xs17tJ"
+      },
+      {
+        "nome": "Caderno colegial DAC Smart Stitch, 80 folhas",
+        "link": "https://link.amazon/B03LN5yl5"
+      }
+    ]
   }
 }

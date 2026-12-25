@@ -11,5 +11,5 @@ r.dados.categorias.forEach((c) => {
   console.log(`  ${c.nome}`);
   [['varejo', c.varejo], ['atacado', c.atacado]].forEach(([n, l]) => console.log(`    ${n} (${l.itens.length} itens): ` + (l.mercados.map((m) => `${m.mercado} ${brl(m.total)}`).join(' · ') || '—')));
 });
-if (r.dados.amazon) console.log(`  amazon: ${r.dados.amazon.link} (${r.dados.amazon.itens.length} itens)`);
+if (r.dados.amazon) console.log(`  amazon: ${r.dados.amazon.link || 'sem link geral'} (${r.dados.amazon.itens.length} itens)`);
 if (r.dados.caiu) console.log('  caiu desde ' + r.dados.caiu.de + ': ' + r.dados.caiu.itens.map((i) => `${i.item} (${i.mercado}) ${brl(i.de)} → ${brl(i.para)}`).join(' · '));
