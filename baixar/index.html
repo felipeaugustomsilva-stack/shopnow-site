@@ -334,6 +334,13 @@ var ShopNowBaixar = (function () {
       } catch (e) {}
     });
 
+    // Funil de indicacao (spec 2026-12-25): conta o toque em "Ja instalei"; o link abre o app como antes, com ou sem envio.
+    if (jaInstalei) {
+      document.getElementById('btn-ja-instalei').addEventListener('click', function () {
+        try { ShopNowBaixar.enviar(ENDPOINT, ShopNowBaixar.corpoAcesso('ja_instalei', c, null, det.destaque, extra)); } catch (e) {}
+      });
+    }
+
     // "Copiar link" so onde a pessoa pode cair no Play: Android e computador
     if (det.destaque !== 'ios') {
       var area = document.getElementById('copiar');

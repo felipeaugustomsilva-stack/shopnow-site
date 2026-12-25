@@ -115,11 +115,26 @@
   // Campanha de indicação (spec 2026-12-20, D5/C10). Só o código de indicação (ind-xxxxxx), que já está no link: nada de
   // cookie, nada guardado, e a página não mostra quem indicou. Com o app instalado o próprio link abre o app (Universal
   // Link de /abrir/) e ele guarda o código até o cadastro; aqui ficam o botão de abrir e as lojas. No Android o código
-  // vai no referrer da Play (utm_content).
+  // vai no referrer da Play (utm_content). No iPhone, o toque em "Já instalei" é contado (spec 2026-12-25): só o
+  // tipo, o canal e o código do link, sem pessoa; o app abre do mesmo jeito se o envio falhar.
   (function () {
     var u = new URLSearchParams(location.search).get('u') || '';
     if (!/^ind-[a-km-np-z2-9]{6}$/.test(u)) return;
-    document.getElementById('btn-abrir').setAttribute('href', 'meuappcompras:///abrir/indicacao/?u=' + u);
+    var abrir = document.getElementById('btn-abrir');
+    abrir.setAttribute('href', 'meuappcompras:///abrir/indicacao/?u=' + u);
+    var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (iphone) {
+      abrir.addEventListener('click', function () {
+        var url = 'https://southamerica-east1-meu-app-compras.cloudfunctions.net/registrarAcessoBaixar';
+        var corpo = JSON.stringify({ tipo: 'ja_instalei', pagina: 'abrir', canal: 'indicacao', conteudo: u, destaque: 'ios' });
+        try {
+          if (navigator.sendBeacon && navigator.sendBeacon(url, corpo)) return;
+        } catch (e) {}
+        try {
+          fetch(url, { method: 'POST', body: corpo, keepalive: true, mode: 'no-cors', credentials: 'omit' }).catch(function () {});
+        } catch (e) {}
+      });
+    }
     var referrer = encodeURIComponent('utm_source=indicacao&utm_medium=indicacao&utm_campaign=perfil&utm_content=' + u);
     document.getElementById('btn-android').setAttribute(
       'href',
