@@ -112,6 +112,17 @@
   #precos-semana .sub { max-width: 520px; margin: 0 auto; color: var(--text-2); }
   #precos-semana .cta { margin-top: 1.5rem; }
 
+  /* Campanha de indicação (sai sozinha em 12/01/2027, 17h) */
+  #campanha { background: #4B0A9C; color: #FFFFFF; border: 0; }
+  #campanha + section { border-top: 0; }
+  #campanha .wrap { display: flex; align-items: center; justify-content: center; gap: 2.5rem; }
+  #campanha img { display: block; width: 100%; max-width: 340px; height: auto; border-radius: 22px; }
+  #campanha .txt { flex: 0 1 380px; }
+  #campanha ul { list-style: none; display: grid; gap: 0.5rem; }
+  #campanha .cta { background: #FFD400; color: #2A0A66; }
+  #campanha .cta:focus-visible { outline-color: #FFFFFF; }
+  #campanha[hidden] { display: none; }
+
   /* Footer */
   footer { border-top: 1px solid var(--border); padding: 2.5rem 0 3.5rem; text-align: center; font-size: 0.92rem; color: var(--text-2); }
   footer nav { margin-top: 0.6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; }
@@ -119,6 +130,8 @@
   @media (max-width: 720px) {
     .hero { padding: 3rem 0 2.5rem; }
     section { padding: 2.75rem 0; }
+    #campanha .wrap { flex-direction: column; gap: 1.5rem; }
+    #campanha .txt { flex: none; text-align: center; }
     .shots { gap: 0.9rem; }
     .shots li { flex-basis: 220px; }
   }
@@ -141,6 +154,22 @@
 </header>
 
 <main>
+  <section id="campanha" aria-labelledby="camp-t" hidden>
+    <div class="wrap">
+      <img src="img/campanha-indicacao.webp" width="900" height="1310" decoding="async" alt="Sua indicação vale prêmios! Concorra a R$ 500 em compras de mercado, até 12/01">
+      <div class="txt">
+        <h2 id="camp-t">Indique o ShopNow e concorra</h2>
+        <ul>
+          <li>Ganha quem trouxer mais cadastros válidos pelo próprio link até 12/01, às 17h.</li>
+          <li>Mínimo de 10 cadastros e 1 compra de mercado pelo ShopNow.</li>
+          <li>Para maiores de 18 anos que moram no Brasil.</li>
+          <li>Inscrição e regulamento no app, em Conta › Campanha.</li>
+        </ul>
+        <a class="cta" href="/abrir/">Participar pelo app</a>
+      </div>
+    </div>
+  </section>
+
   <section id="lista-da-casa" class="feature">
     <div class="wrap">
       <h2>Quem da casa vê cada lista, e todo mundo vê a mesma.</h2>
@@ -214,6 +243,10 @@
   </div>
 </footer>
 
+<script>
+// Campanha de indicação: aparece só até o fim dela (12/01/2027, 17h de Brasília).
+if (Date.now() < Date.parse('2027-01-12T17:00:00-03:00')) document.getElementById('campanha').hidden = false;
+</script>
 <script>
 (function () {
   try {
