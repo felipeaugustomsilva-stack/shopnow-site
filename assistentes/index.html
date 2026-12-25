@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP server documentation — ShopNow</title>
+<meta name="description" content="Endpoint, authorization and tools of the ShopNow MCP server for AI assistants.">
+<link rel="canonical" href="https://shopnowapp.com.br/assistentes/">
+<link rel="icon" type="image/png" href="/icon.png">
+
+<style>
+  :root {
+    --bg: #F7F7FC;
+    --surface: #FFFFFF;
+    --border: #E3E3EE;
+    --text: #16152A;
+    --text-2: #64648A;
+    --accent: #4F46E5;
+    --accent-dim: #EEEEFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D0D1A;
+      --surface: #16162A;
+      --border: #28284A;
+      --text: #E6E6F6;
+      --text-2: #8080A8;
+      --accent: #6366F1;
+      --accent-dim: #1A1A3A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D0D1A;
+    --surface: #16162A;
+    --border: #28284A;
+    --text: #E6E6F6;
+    --text-2: #8080A8;
+    --accent: #6366F1;
+    --accent-dim: #1A1A3A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .app-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .doc-header h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .doc-meta {
+    font-size: 0.85rem;
+    color: var(--text-2);
+    margin-top: 0.4rem;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 2.25rem;
+  }
+  .section h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .section h2 .num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .section p {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Lists */
+  ul, ol {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0 0.75rem;
+  }
+  li {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    line-height: 1.65;
+  }
+  li strong { color: var(--text); font-weight: 600; }
+
+  /* Sub-heading inside section */
+  .sub {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin: 1rem 0 0.4rem;
+  }
+
+  /* Third-party table */
+  .partners {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin: 0.5rem 0;
+    overflow-x: auto;
+    display: block;
+  }
+  .partners th {
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .partners td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .partners tr:last-child td { border-bottom: none; }
+  .partners a { color: var(--accent); text-decoration: none; }
+  .partners a:hover { text-decoration: underline; }
+
+  /* Rights grid */
+  .rights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+  .right-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+  }
+  .right-item strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .right-item span {
+    font-size: 0.82rem;
+    color: var(--text-2);
+  }
+
+  /* Contact block */
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    margin-top: 0.5rem;
+  }
+  .contact-block p {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+  .contact-block a { color: var(--accent); text-decoration: none; }
+  .contact-block a:hover { text-decoration: underline; }
+
+  /* Divider */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; overflow-wrap: anywhere; }
+  .section a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="doc-header">
+    <div class="app-name">ShopNow</div>
+    <h1>MCP server documentation</h1>
+    <p class="doc-meta">For AI assistants. Updated on December 25, 2026</p>
+  </div>
+
+  <div class="section">
+    <h2><span>Overview</span></h2>
+    <p>ShopNow is a shared grocery list app for households in Brazil. This server lets an AI assistant read the open grocery lists of one household and add items to them, after the user connects their account.</p><p>It does not create lists, edit or remove items, mark items as bought, order, pay or send messages. Lists are created and edited in the app.</p>
+  </div>
+  <div class="section">
+    <h2><span>Connection</span></h2>
+    <table class="partners"><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+      <tr><td>Endpoint</td><td><code>https://assistentes.shopnowapp.com.br/mcp</code></td></tr>
+      <tr><td>Transport</td><td>MCP over Streamable HTTP, stateless, <code>POST</code> only</td></tr>
+      <tr><td>Protocol versions</td><td>2025-11-25, 2025-06-18, 2025-03-26</td></tr>
+      <tr><td>Authorization</td><td>OAuth authorization code with PKCE (<code>S256</code>)</td></tr>
+      <tr><td>Authorization URL</td><td><code>https://assistentes.shopnowapp.com.br/autorizar</code></td></tr>
+      <tr><td>Token URL</td><td><code>https://assistentes.shopnowapp.com.br/token</code></td></tr>
+      <tr><td>Scope</td><td><code>listas</code>: view open lists and add items</td></tr>
+      <tr><td>Metadata</td><td><code>https://assistentes.shopnowapp.com.br/.well-known/oauth-protected-resource</code><br><code>https://assistentes.shopnowapp.com.br/.well-known/oauth-authorization-server</code></td></tr>
+      <tr><td>Client registration</td><td>Manual. Dynamic registration is not supported</td></tr>
+    </tbody></table>
+  </div>
+  <div class="section">
+    <h2><span>Access requirements</span></h2>
+    <ul>
+      <li>A ShopNow account and approved membership in a household</li>
+      <li>Sign-in with email and password, Google or Apple, on a ShopNow page in Brazilian Portuguese</li>
+      <li>The user picks one household when connecting. Every tool is limited to it</li>
+    </ul>
+  </div>
+  <div class="section">
+    <h2><span><code>ver_listas</code>: view lists</span></h2>
+    <p>Read-only. Returns the open grocery lists, newest first, up to 50.</p><table class="partners"><thead><tr><th></th><th>Fields</th></tr></thead><tbody>
+      <tr><td>Input</td><td>None</td></tr>
+      <tr><td>Output</td><td><code>listas[]</code> with <code>lista_id</code>, <code>titulo</code> (title) and <code>itens_pendentes</code> (number of items still to buy)</td></tr>
+    </tbody></table>
+  </div>
+  <div class="section">
+    <h2><span><code>ver_itens</code>: view items</span></h2>
+    <p>Read-only. Returns the items of one open list, up to 500.</p><table class="partners"><thead><tr><th></th><th>Fields</th></tr></thead><tbody>
+      <tr><td>Input</td><td><code>lista_id</code>, optional. Defaults to the newest open list</td></tr>
+      <tr><td>Output</td><td><code>lista</code> with <code>lista_id</code> and <code>titulo</code>; <code>itens[]</code> with <code>nome</code> (name), <code>quantidade</code> (quantity, text or null), <code>unidade</code> (unit, text or null) and <code>comprado</code> (bought, true or false)</td></tr>
+    </tbody></table>
+  </div>
+  <div class="section">
+    <h2><span><code>adicionar_itens</code>: add items</span></h2>
+    <p>Write. Adds 1 to 20 items to one open list. New items are visible to the whole household. An item that is still pending is not duplicated.</p><table class="partners"><thead><tr><th></th><th>Fields</th></tr></thead><tbody>
+      <tr><td>Input</td><td><code>lista_id</code>, optional, same default<br><code>itens[]</code> with <code>nome</code> (required, up to 200 characters), <code>quantidade</code> (whole number from 1 to 99, default 1) and <code>unidade</code> (optional)</td></tr>
+      <tr><td>Units</td><td>un, kg, litro, pacote, caixa, lata, pote, garrafa, dúzia, maço</td></tr>
+      <tr><td>Output</td><td><code>lista</code>; <code>itens[]</code> with <code>nome</code> and <code>resultado</code>: <code>adicionado</code> (added), <code>ja_estava</code> (already on the list) or <code>recusado</code> (rejected)</td></tr>
+    </tbody></table>
+  </div>
+  <div class="section">
+    <h2><span>Example requests</span></h2>
+    <ul>
+      <li>“Quais listas de compras estão abertas no ShopNow?” (Which grocery lists are open in ShopNow?)</li>
+      <li>“O que falta na lista Compras da semana?” (What is missing from the Compras da semana list?)</li>
+      <li>“Adicione 2 pacotes de macarrão na minha lista do ShopNow.” (Add 2 packs of pasta to my ShopNow list.)</li>
+    </ul>
+  </div>
+  <div class="section">
+    <h2><span>Errors and limits</span></h2>
+    <ul>
+      <li><strong>Missing, expired or revoked access:</strong> HTTP 401 with a <code>WWW-Authenticate</code> header</li>
+      <li><strong>No open list, list not open, invalid argument, paused service or limit reached:</strong> a tool result with <code>isError: true</code> and a message in Portuguese</li>
+      <li><strong>Limits per user:</strong> 60 tool calls every 10 minutes and 300 per day</li>
+    </ul>
+  </div>
+  <div class="section">
+    <h2><span>Data</span></h2>
+    <p>Tools return only the fields above. They never return names or emails of household members, prices or notes. Access is checked again on every call. See the <a href="/privacidade/">Privacy Policy</a> and the <a href="/termos/">Terms of Service</a> (in Portuguese).</p>
+  </div>
+  <div class="section">
+    <h2><span>Contact</span></h2>
+    <p>ShopNow is developed by <strong>Felipe Augusto Moreira da Silva</strong>. Write to <a href="mailto:contato@shopnowapp.com.br">contato@shopnowapp.com.br</a> or see <a href="/suporte/">Support</a>.</p>
+  </div>
+
+</div>
+</body>
+</html>
