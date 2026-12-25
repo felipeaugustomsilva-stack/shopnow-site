@@ -27,6 +27,7 @@
     if (!d || typeof d !== 'object') return { erros: ['o JSON precisa ser um objeto'], dados: null };
     if (d.versao !== 1 && d.versao !== 2) erros.push('versao precisa ser 1 ou 2');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d.coleta)) || isNaN(Date.parse(d.coleta + 'T12:00:00Z'))) erros.push('coleta (AAAA-MM-DD) inválida');
+    if (d.periodo !== undefined && !/^\d{1,2}(\/\d{2})? [ea] \d{1,2}\/\d{2}$/.test(String(d.periodo))) erros.push('periodo inválido (ex.: "24 e 25/12")');
     if (typeof d.regiao !== 'string' || !d.regiao) erros.push('falta regiao');
     var x = d.destaque;
     if (!x || typeof x.item !== 'string' || !x.a || !x.b || !x.a.mercado || !x.b.mercado || !preco(x.a.preco) || !preco(x.b.preco)) erros.push('destaque incompleto (item, a e b com mercado e preço)');
@@ -55,6 +56,17 @@
       if (d.versao === 1 && ml.total_itens_cesta === undefined) erros.push('mercado_livre.total_itens_cesta obrigatório na versao 1');
       if (!/^https:\/\//.test(String(ml.link))) erros.push('mercado_livre.link precisa ser https');
     }
+    /* amazon (opcional): {link, itens[{nome, link?}]}. Sem preço: o programa de associados não deixa publicar preço digitado à mão. */
+    if (d.amazon !== undefined) {
+      var az = d.amazon, AZ = /^https:\/\/((www\.)?amazon\.com\.br|amzn\.to|link\.amazon)\//;
+      if (!az || !AZ.test(String(az.link))) erros.push('amazon.link precisa ser um link https da Amazon');
+      if (!az || !Array.isArray(az.itens)) erros.push('amazon.itens precisa ser uma lista (pode ser vazia)');
+      else az.itens.forEach(function (it, i) {
+        if (!it || typeof it.nome !== 'string' || !it.nome) erros.push('amazon.itens[' + i + '] sem nome');
+        else if (it.link !== undefined && !AZ.test(String(it.link))) erros.push('amazon.itens[' + i + '].link precisa ser um link https da Amazon');
+        if (it && it.preco !== undefined) erros.push('amazon.itens[' + i + '] não pode ter preco');
+      });
+    }
     if (d.caiu !== undefined) {
       var cu = d.caiu;
       if (!cu || !/^\d{4}-\d{2}-\d{2}$/.test(String(cu.de)) || !Array.isArray(cu.itens)) erros.push('caiu precisa de de (AAAA-MM-DD) e itens');
@@ -70,6 +82,8 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function brl(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
   function dm(iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; }
+  /* periodo (opcional): texto da data quando a coleta levou mais de um dia, ex. "24 e 25/12" */
+  function quando(d) { return d.periodo || dm(d.coleta); }
   function lado(titulo, b, vazio) {
     var h = '<div class="sm-col"><h4>' + titulo + '</h4>';
     if (!b.mercados.length) return h + '<p class="sm-nada">' + vazio + '</p></div>';
@@ -95,6 +109,13 @@
       }).join('')
     };
   }
+  function amazon(d) {
+    if (!d.amazon) return null;
+    return { link: d.amazon.link, lista: d.amazon.itens.map(function (i) {
+      var n = '<span>' + esc(i.nome) + '</span>';
+      return '<li>' + (i.link ? '<a class="sm-mli" data-mercado="amazon" href="' + esc(i.link) + '" target="_blank" rel="sponsored noopener">' + n + '<span aria-hidden="true">›</span></a>' : n) + '</li>';
+    }).join('') };
+  }
   function caiu(d) {
     if (!d.caiu || !d.caiu.itens.length) return '';
     return '<ul class="sm-caiu">' + d.caiu.itens.map(function (i) {
@@ -102,7 +123,7 @@
     }).join('') + '</ul>';
   }
   function rodape(d) {
-    return 'Menor valor entre os mercados que coletamos em ' + dm(d.coleta) + '. Só itens iguais nos mercados comparados. Mercado Livre: vendedor parceiro, à vista. Sem frete. Preços podem mudar.';
+    return 'Menor valor entre os mercados que coletamos em ' + quando(d) + '. Só itens iguais nos mercados comparados. Mercado Livre: vendedor parceiro, à vista. Sem frete. Preços podem mudar.';
   }
-  return { ler: ler, esc: esc, brl: brl, dm: dm, categorias: categorias, ml: ml, caiu: caiu, rodape: rodape };
+  return { ler: ler, esc: esc, brl: brl, dm: dm, quando: quando, categorias: categorias, ml: ml, amazon: amazon, caiu: caiu, rodape: rodape };
 });
