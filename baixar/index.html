@@ -79,6 +79,18 @@
   .btn.menor:hover { border-color: var(--accent); background: var(--accent-dim); }
   .btn.maior { order: 1; }
 
+  .codigo {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; flex-wrap: wrap;
+    text-align: left; padding: 0.6rem 0.9rem; border-radius: 14px; order: 2;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .codigo[hidden] { display: none; }
+  .codigo span { display: block; font-size: 0.85rem; color: var(--text-2); }
+  .codigo strong { font-size: 1.05rem; }
+  .codigo button {
+    background: none; border: 0; font: inherit; font-size: 0.95rem; color: var(--accent);
+    text-decoration: underline; cursor: pointer; padding: 0.6rem 0; min-height: 44px;
+  }
   .copiar { text-align: center; font-size: 0.9rem; margin-top: 0.25rem; order: 3; }
   .copiar button {
     background: none; border: 0; font: inherit; color: var(--accent);
@@ -120,6 +132,10 @@
 
       <div class="acoes" id="acoes">
         <a class="btn" id="btn-ios" data-loja="ios" href="https://apps.apple.com/app/apple-store/id6802871488?pt=129324162&amp;ct=site&amp;mt=8">Baixar na App Store</a>
+        <div class="codigo" id="codigo" hidden>
+          <div><span>Código de indicação</span><strong id="codigo-valor"></strong></div>
+          <button type="button" id="btn-codigo">Copiar código</button>
+        </div>
         <a class="btn menor" id="btn-ja-instalei" hidden href="#">Já instalei: abrir o ShopNow</a>
         <a class="btn" id="btn-android" data-loja="android" href="https://play.google.com/store/apps/details?id=com.felipeamsilva.meuappcompras&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsite%26utm_campaign%3Dperfil">Baixar no Google Play</a>
         <div class="copiar" id="copiar" hidden>
@@ -317,6 +333,15 @@ var ShopNowBaixar = (function () {
       var bJa = document.getElementById('btn-ja-instalei');
       bJa.setAttribute('href', jaInstalei);
       bJa.hidden = false;
+      // A App Store não leva o código até o app (spec 2026-12-25-colar-codigo-indicacao, C7): copia no toque e a loja
+      // abre do mesmo jeito; `copiar` nunca rejeita.
+      var copiarCodigo = function () {
+        try { ShopNowBaixar.copiar(u); } catch (e) {}
+      };
+      document.getElementById('codigo-valor').textContent = u;
+      document.getElementById('codigo').hidden = false;
+      bIos.addEventListener('click', copiarCodigo);
+      document.getElementById('btn-codigo').addEventListener('click', copiarCodigo);
     }
 
     // Contador agregado (visita no carregamento, toque no botao da loja). Sem cookie nem armazenamento.

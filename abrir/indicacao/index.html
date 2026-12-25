@@ -80,6 +80,18 @@
 
   footer { border-top: 1px solid var(--border); padding: 2.5rem 0 3.5rem; margin-top: 2.5rem; text-align: center; font-size: 0.92rem; color: var(--text-2); }
   footer nav { margin-top: 0.6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; }
+  .codigo {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; flex-wrap: wrap;
+    text-align: left; padding: 0.6rem 0.9rem; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .codigo[hidden] { display: none; }
+  .codigo span { display: block; font-size: 0.85rem; color: var(--text-2); }
+  .codigo strong { font-size: 1.05rem; }
+  .codigo button {
+    background: none; border: 0; font: inherit; font-size: 0.95rem; color: var(--accent);
+    text-decoration: underline; cursor: pointer; padding: 0.6rem 0; min-height: 44px;
+  }
   .dica { margin-top: 1.25rem; font-size: 0.95rem; color: var(--text-2); }
 </style>
 </head>
@@ -94,6 +106,10 @@
       <div class="acoes">
         <a class="btn" id="btn-abrir" href="meuappcompras://listas-compra">Já instalei: abrir o ShopNow</a>
         <a class="btn menor" id="btn-ios" href="https://apps.apple.com/app/apple-store/id6802871488?pt=129324162&amp;ct=indicacao&amp;mt=8">Baixar na App Store</a>
+        <div class="codigo" id="codigo" hidden>
+          <div><span>Código de indicação</span><strong id="codigo-valor"></strong></div>
+          <button type="button" id="btn-codigo">Copiar código</button>
+        </div>
         <a class="btn menor" id="btn-android" href="https://play.google.com/store/apps/details?id=com.felipeamsilva.meuappcompras">Baixar no Google Play</a>
       </div>
       <p class="dica" id="dica-ios">Instalou pelo iPhone? Volte aqui e toque em "Já instalei" antes de criar a conta.</p>
@@ -124,6 +140,15 @@
     abrir.setAttribute('href', 'meuappcompras:///abrir/indicacao/?u=' + u);
     var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     if (iphone) {
+      // A App Store não leva o código até o app (spec 2026-12-25-colar-codigo-indicacao, C7): a pessoa cola no cadastro.
+      // A cópia só acontece no toque e, se falhar, a loja abre do mesmo jeito.
+      var copiarCodigo = function () {
+        try { navigator.clipboard.writeText(u).catch(function () {}); } catch (e) {}
+      };
+      document.getElementById('codigo-valor').textContent = u;
+      document.getElementById('codigo').hidden = false;
+      document.getElementById('btn-ios').addEventListener('click', copiarCodigo);
+      document.getElementById('btn-codigo').addEventListener('click', copiarCodigo);
       abrir.addEventListener('click', function () {
         var url = 'https://southamerica-east1-meu-app-compras.cloudfunctions.net/registrarAcessoBaixar';
         var corpo = JSON.stringify({ tipo: 'ja_instalei', pagina: 'abrir', canal: 'indicacao', conteudo: u, destaque: 'ios' });
