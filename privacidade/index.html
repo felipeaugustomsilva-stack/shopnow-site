@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade — ShopNow</title>
+<meta name="description" content="Como o ShopNow coleta, usa e protege seus dados pessoais.">
+<link rel="canonical" href="https://shopnowapp.com.br/privacidade/">
+<link rel="icon" type="image/png" href="/icon.png">
+
+<style>
+  :root {
+    --bg: #F7F7FC;
+    --surface: #FFFFFF;
+    --border: #E3E3EE;
+    --text: #16152A;
+    --text-2: #64648A;
+    --accent: #4F46E5;
+    --accent-dim: #EEEEFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D0D1A;
+      --surface: #16162A;
+      --border: #28284A;
+      --text: #E6E6F6;
+      --text-2: #8080A8;
+      --accent: #6366F1;
+      --accent-dim: #1A1A3A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D0D1A;
+    --surface: #16162A;
+    --border: #28284A;
+    --text: #E6E6F6;
+    --text-2: #8080A8;
+    --accent: #6366F1;
+    --accent-dim: #1A1A3A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .app-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .doc-header h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .doc-meta {
+    font-size: 0.85rem;
+    color: var(--text-2);
+    margin-top: 0.4rem;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 2.25rem;
+  }
+  .section h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .section h2 .num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .section p {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Lists */
+  ul, ol {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0 0.75rem;
+  }
+  li {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    line-height: 1.65;
+  }
+  li strong { color: var(--text); font-weight: 600; }
+
+  /* Sub-heading inside section */
+  .sub {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin: 1rem 0 0.4rem;
+  }
+
+  /* Third-party table */
+  .partners {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin: 0.5rem 0;
+    overflow-x: auto;
+    display: block;
+  }
+  .partners th {
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .partners td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .partners tr:last-child td { border-bottom: none; }
+  .partners a { color: var(--accent); text-decoration: none; }
+  .partners a:hover { text-decoration: underline; }
+
+  /* Rights grid */
+  .rights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+  .right-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+  }
+  .right-item strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .right-item span {
+    font-size: 0.82rem;
+    color: var(--text-2);
+  }
+
+  /* Contact block */
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    margin-top: 0.5rem;
+  }
+  .contact-block p {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+  .contact-block a { color: var(--accent); text-decoration: none; }
+  .contact-block a:hover { text-decoration: underline; }
+
+  /* Divider */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="doc-header">
+    <div class="app-name">ShopNow</div>
+    <h1>Política de Privacidade</h1>
+    <p class="doc-meta">Última atualização: 25 de dezembro de 2026</p>
+  </div>
+
+  <div class="section">
+    <p>Esta Política de Privacidade descreve como o ShopNow coleta, usa e protege seus dados pessoais. Ao usar o aplicativo, você concorda com as práticas descritas aqui.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Quem somos</h2>
+    <p>O ShopNow é um aplicativo de listas de compra domésticas desenvolvido por <strong>Felipe Augusto Moreira da Silva</strong>, que é o controlador dos dados pessoais tratados aqui, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+    <p>Contato: <a href="mailto:contato@shopnowapp.com.br">contato@shopnowapp.com.br</a></p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Que dados tratamos</h2>
+
+    <p class="sub">Dados de conta</p>
+    <ul>
+      <li><strong>Nome</strong> — exibido para os outros membros da sua casa</li>
+      <li><strong>E-mail</strong> — usado para autenticação, confirmação de cadastro e recuperação de senha e, se você não desligar, para enviar as novidades e campanhas do ShopNow (veja "Novidades e campanhas", abaixo). Para limitar pedidos repetidos de confirmação e de senha nova, guardamos por até dois dias um código do endereço (não o próprio endereço) com a hora de cada pedido</li>
+      <li><strong>Telefone</strong> — opcional, não é necessário para usar o aplicativo</li>
+      <li><strong>Identificador interno da conta</strong>, gerado pelo Firebase Authentication</li>
+      <li><strong>Login social</strong> — se você entrar com Google ou Apple, recebemos desses serviços o nome e o e-mail da conta escolhida. Se usar o recurso "Ocultar meu e-mail" da Apple, recebemos o endereço de encaminhamento, não o seu e-mail real. <strong>Não recebemos sua senha</strong> do Google nem da Apple</li>
+      <li>A resposta opcional da pergunta "Como você conheceu o ShopNow?", feita no cadastro ou, se você entrou com Google ou Apple sem responder, uma única vez logo depois do primeiro acesso (você pode pular)</li>
+      <li><strong>Link de onde você baixou o app</strong> (só no Android) — se você instalou o ShopNow pelo Google Play a partir de um link nosso, o Google Play informa ao app, na primeira abertura, os códigos do canal, da campanha e da peça desse link (por exemplo, "instagram", "cesta" e "reel-01"). O app guarda esses códigos no celular e os grava na sua conta quando ela é criada, para sabermos quais divulgações trazem pessoas. Se o link era o de indicação de alguém, o código de quem indicou também fica na sua conta, e só o nosso servidor consegue ligá-lo a essa pessoa. No iPhone, nada disso é lido; a exceção é o link de indicação: se você tocar em "Já instalei: abrir o ShopNow" na página do link, o app guarda o código de quem indicou só no celular e o grava na sua conta quando ela é criada (ou o apaga do celular depois de 30 dias)</li>
+      <li><strong>Campanha "Sua indicação vale prêmios!"</strong> (só se você aceitar participar, na aba Conta) — guardamos o seu aceite: a campanha, a <strong>versão do regulamento</strong>, a <strong>data e hora</strong>, a sua declaração de que tem 18 anos ou mais e mora no Brasil e se você autorizou que o seu primeiro nome apareça nas parciais. Para cada pessoa que cria uma conta pelo seu link durante a campanha, guardamos o registro dessa indicação (o seu código, quem foi indicado e a data) e somamos um à sua contagem, que aparece só para você. Ao aceitar, você recebe um e-mail de confirmação com o seu link, e a equipe do ShopNow recebe um aviso interno da inscrição com o seu nome, o seu e-mail, a data, a versão do regulamento, a sua autorização sobre o nome nas parciais, o seu código e o total de inscritos. Para conferir quem pode concorrer, a apuração verifica também se você fez ao menos uma compra de mercado pelo ShopNow no período (pela nota fiscal enviada pelo app ou pelo registro de conclusão de um pedido online feito pelo app), com dados que o app já guarda dessas funções. Esses dados servem só para apurar e divulgar o resultado da campanha e entregar o prêmio, e ficam guardados até o fim da apuração e do prazo legal de guarda; se você excluir a conta antes, eles são apagados</li>
+      <li>As <strong>mensagens que você nos envia</strong> pelo e-mail de contato, com o endereço de onde elas vêm</li>
+    </ul>
+
+    <p class="sub">Conteúdo que você cria no app</p>
+    <ul>
+      <li>Casas, membros e papéis (dono ou convidado), e códigos de convite</li>
+      <li>Listas de compra e seus itens (nome do produto, quantidade, unidade, observação), catálogo de produtos da casa, as listas de recorrência da casa (o nome de cada lista e os itens fixos, com quantidade e unidade, e quem criou ou apagou cada uma) e marcações de "comprado"</li>
+      <li><strong>Frete e taxa de entrega por mercado</strong>: se alguém da casa corrigir no simulador de compras o frete, o valor para frete grátis ou a taxa de serviço de um mercado, guardamos esses valores na casa, com quem alterou e quando, para calcular o total da compra. São só valores em reais e o nome do mercado — nunca endereço ou CEP. Qualquer membro da casa vê e muda; apagar volta à estimativa do ShopNow. São apagados quando a casa fica sem nenhum membro</li>
+      <li><strong>Carrinhos do simulador de compras</strong>: quando alguém da casa monta um carrinho no simulador (até 5 por lista), guardamos o <strong>nome que a pessoa deu ao carrinho</strong>, quem o criou e quando e, para cada item, o mercado e o produto escolhidos (nome, marca, embalagem, foto e preço, como o mercado mostrou), com quem escolheu e quando. A escolha de produto por mercado feita em "Produtos comparados" também fica na casa, do mesmo jeito (antes ficava só no aparelho). Os membros da casa veem os carrinhos; quem criou e os donos mudam e apagam. Quando a pessoa exclui a conta, os carrinhos que ela criou saem; todos saem quando a casa fica sem nenhum membro. Dos carrinhos, os dados de uso guardam só que um carrinho foi criado (de qual sugestão) ou seguido, quantos mercados e itens ele tinha e quantos mudaram — nunca o nome, os produtos nem os valores</li>
+      <li>CEPs salvos pela casa para entrega</li>
+      <li><strong>Listas de presentes</strong>: título e ocasião da lista, quem pode vê-la (todos da casa, somente os donos ou só você), o <strong>nome ou apelido das pessoas que vão receber presentes</strong>, os orçamentos, as ideias de presente, os produtos escolhidos, até 5 por presente (loja, link, título, foto e nome do vendedor, como a própria loja publica), o último preço consultado de cada um, quem marcou o presente como comprado, e quando, quem marcou que terminou de escolher os presentes de uma pessoa, e quando, e o <strong>preço que você disser ter pago</strong>, se informar ao marcar como comprado (é opcional; quando um único pagamento cobre vários presentes, o valor pode ser dividido entre eles, e o app guarda um código do pedido para saber quais foram juntos), e o <strong>cupom ou desconto</strong> que você informar para o produto escolhido — só o valor em reais ou a porcentagem, nunca o código do cupom —, com quem informou, visto por quem vê a lista e apagado quando o produto é trocado. O nome da pessoa presenteada é um dado de <strong>outra pessoa</strong> que você nos informa: use só o necessário para se organizar (um apelido basta). Uma lista privada é vista só por você; uma lista "somente donos", só pelos donos da casa; uma lista "todos da casa", por todos os membros aprovados. A visibilidade pode ser ampliada depois, nunca reduzida. Quando alguém encerra a lista (ela vai para o Histórico), guardamos quando e quem encerrou; reabrir apaga essas duas informações</li>
+      <li><strong>Listas de material escolar</strong>: a <strong>escola</strong> (o nome e, quando escolhida da nossa base de escolas, o código da escola e do município), a <strong>série</strong>, o <strong>ano letivo</strong>, uma cor para diferenciar listas parecidas, o <strong>nome que você der à lista, se quiser</strong>, o <strong>nome do aluno, se você quiser informar</strong> (digitado por você; o ShopNow nunca o lê de fotos, PDFs ou prints), quem pode ver a lista (todos da casa, somente os donos ou só você; a visibilidade pode ser ampliada depois, nunca reduzida) e os itens (nome, quantidade, especificação, matéria, marca preferida, se é só aquela marca e se é material de uso coletivo). Em cada item, o estado: pendente, <strong>reservado</strong> para uma pessoa da casa (quem vê a lista vê o nome de membro da casa dessa pessoa, que pode ter reservado para si ou ter sido indicada por quem também vê a lista), comprado (com quem marcou e, se você informar, o preço pago e a loja) ou "já tenho". Quando alguém que vê a lista escolhe um produto para o item no "Ver preços" (ou no simulador de carrinho), o item guarda o <strong>produto escolhido</strong>: nome, marca, loja, preço, preço por unidade, embalagem, foto (como a loja mostrou), quantos pacotes cobrem a quantidade pedida e quando foi escolhido; quem vê a lista vê essa escolha, e ela sai quando alguém a desfaz. <strong>A lista não guarda outro dado do aluno</strong>: nem idade, nem turno, nem documento</li>
+      <li><strong>Link e código para compartilhar uma lista de material escolar</strong>: quando você toca em compartilhar, geramos um link (e um código curto de 6 caracteres) e guardamos uma cópia da lista <strong>como ela estava naquele momento</strong>: escola, série, ano letivo e, em cada item, o nome, a categoria, a quantidade, a especificação, a matéria, a marca e se é só aquela marca, mais o <strong>último preço consultado</strong> pelo aplicativo para o item (a loja e o dia da consulta). <strong>O link não leva</strong> o nome do aluno, o nome que você deu à lista, o estado dos itens, quem comprou ou reservou, o preço que você pagou, o nome da casa nem dados seus. Guardamos também a sua conta de quem criou o link e a casa, só para você poder revogá-lo; quem abre o link não vê isso. Quem tem o link vê a lista sem precisar de cadastro (pela página shopnowapp.com.br/lista/), então compartilhe só com quem você quiser. O link vale até 31 de março do ano seguinte ao da criação e você pode revogá-lo antes, no aplicativo. Quem instala o ShopNow pelo link da Google Play recebe da Play o código do link (o <em>referrer</em> da instalação), que o aplicativo lê uma única vez, só para abrir aquela lista; no iPhone, a pessoa cola o link ou digita o código, e o aplicativo não lê a sua área de transferência sozinho.</li>
+      <li><strong>Agente de compras na lista escolar</strong>: quando você vai às compras com o agente numa lista de material escolar (Kalunga, Livrarias Curitiba, Lepok, Madra, Della, PP Maia, Reynal Papéis, Amazon, Mercado Livre — neste, a busca geral do site, não a do supermercado —, Shopee e Magazine Luiza), valem as mesmas regras do agente de compras (seção 4): o <strong>nome e a especificação do item</strong> (nunca o nome do aluno) vão ao serviço de IA para escolher o produto; quando o item traz o <strong>ISBN</strong> de um livro (o número impresso nele, escrito na lista ou digitado por você), o app faz em cada loja da busca, inclusive na Amazon, uma <strong>busca só com esse número</strong>. Quando a loja confirma que um produto é o desse número, o app não busca pelo nome naquela loja, a não ser que você toque em “Buscar pelo nome”; quando não confirma, ele busca também pelo nome; o app guarda os preços que o agente viu para a sua casa e, no fechamento, marca os itens como comprados (com a loja, o preço e quem comprou) e guarda o resumo da sessão na própria lista. <strong>Os produtos que a busca do agente ou a consulta de preços (“Ver preços”) mostra (nome, preço e loja) entram na base de preços compartilhados de forma anônima</strong> (ver “Preços compartilhados de forma anônima”, na seção de uso do app), sem o nome do aluno, da escola, da lista nem da casa; <strong>o preço do link de compartilhamento da lista continua de fora dessa base</strong>. Quem paga e entra na conta da loja é você, no site da loja, e, se a loja pedir uma verificação (como o quebra-cabeça da Shopee), também é você quem a resolve, na tela dela. <strong>Amazon na lista escolar:</strong> quando o app mostra que a Amazon "abre fora do ShopNow", valem duas regras. Em <strong>"Ver lojas"</strong>, ela não é buscada e o app não lê preço nem foto dela. No <strong>agente de compras</strong> (inclusive quando "Ver preços" inicia a busca), se a Amazon estiver entre as lojas escolhidas, o app abre as páginas dela <strong>dentro dele, sem mostrá-las</strong>, e lê os produtos (nome, preço, link e foto, como a loja publica) para mostrá-los junto dos das outras lojas. À Amazon vai o termo da busca, com o nome e a especificação do item (e a marca, quando é o caso), sem o nome do aluno nem o da escola. Nessa visita o app não entra em conta da Amazon, não monta carrinho e não usa identificação de associado; os cookies que a Amazon gravar ficam no aparelho. Se a Amazon pedir login ou verificação, o app deixa de buscar nela. Para comprar, você toca para abrir fora do ShopNow: o app entrega ao celular o endereço do produto escolhido (ou, em "Ver lojas", o da busca do item), e o celular abre o app da Amazon ou o navegador; dali em diante vale a política da Amazon. O endereço da Amazon aberto fora do ShopNow (o produto escolhido no agente ou a busca do item, inclusive em "Ver lojas") pode levar uma identificação de associado do ShopNow, quando ela está ligada (ver abaixo). Quais itens você abriu ficam guardados só no seu aparelho, para o app oferecer marcá-los como comprados; o ShopNow não sabe o que você comprou lá, só o que você marcar. A Della só entrega no estado de São Paulo: o app confere no próprio aparelho o <strong>CEP da casa</strong> para decidir se mostra essa loja, e <strong>não envia o CEP a ela</strong></li>
+      <li><strong>Memória dos presentes</strong>: quando você escolhe um produto para um presente ou o marca como comprado, guardamos a loja, algumas palavras do nome do produto (como a marca e o tipo), a ideia do presente e onde o preço ficou em relação ao orçamento, em porcentagem — <strong>nunca o valor pago</strong>. Guardamos também as palavras que você pediu para evitar numa busca. Isso serve para mostrar primeiro as opções parecidas com as que você costuma escolher. Essa memória é <strong>só sua</strong>: os outros membros da casa, inclusive os donos, não a veem, e ela não muda a ordem das opções para eles. Você pode apagá-la a qualquer momento em <strong>Conta › Preferências › Esquecer minhas escolhas de presentes</strong>, o que a apaga em todas as suas casas; as listas, as pessoas e os presentes continuam</li>
+      <li><strong>Produtos dos seus pedidos nas lojas</strong>: só se você pedir, em <strong>Conta › Melhore a IA com seus pedidos</strong>, e confirmar. O aplicativo abre a página de pedidos da loja em que você já entrou, à sua vista, e lê os pedidos entregues dos últimos 6 meses (até 10). Guardamos a loja, o nome do produto, o preço, a quantidade e a data da compra, e só dos produtos que combinam com o catálogo da sua casa ou com itens comuns de mercado. <strong>Não guardamos</strong> endereço, CPF, dados de pagamento, número do pedido nem os outros produtos. Isso serve para mostrar primeiro, nas suas buscas, o que você costuma comprar. É <strong>só seu</strong>: os outros membros da casa, inclusive os donos, não veem, e não é enviado à inteligência artificial. Você pode apagar a qualquer momento no mesmo lugar, em <strong>Apagar o que aprendeu</strong></li>
+      <li><strong>Lembretes de presentes</strong>: depois da sua primeira lista de presentes, o app pergunta se você quer lembretes de Black Friday e Natal. Nada vem marcado, e a permissão de notificação do aparelho só é pedida se você responder "Sim, quero". Guardamos a sua resposta (sim ou não) na sua conta, e você pode mudar quando quiser em Conta › Preferências. Desligar a lista de presentes nas Preferências também desliga os lembretes. Mandamos no máximo 3 lembretes por semana, nunca entre 22h e 8h, só nas datas de Black Friday e Natal, e eles nunca levam o nome das pessoas presenteadas</li>
+      <li><strong>Lembretes da lista escolar</strong>: depois da sua primeira lista escolar, o app pergunta se você quer um lembrete antes da volta às aulas. Nada vem marcado, e a permissão de notificação do aparelho só é pedida se você responder "Sim, quero". Guardamos a sua resposta (sim ou não) na sua conta, e você pode mudar quando quiser em Conta › Preferências. Avisamos uma vez, no começo de janeiro. O lembrete só sai se ainda faltar item na lista, nunca entre 22h e 8h, e leva apenas o número de itens que faltam: nunca o nome do aluno, da escola ou dos itens</li>
+      <li><strong>Hora da lista (recorrências)</strong>: se a sua casa criou uma recorrência com frequência (por exemplo, "toda semana"), guardamos a frequência, a próxima data e se ela está pausada. No dia combinado, às 6h30, o app avisa por notificação os <strong>donos da casa</strong> que é hora de criar a lista. O aviso leva o <strong>nome da recorrência</strong> escrito por alguém da casa e nunca cria a lista sozinho: quem decide é uma pessoa, tocando em "Criar lista", "Adiar" ou "Pular esta". Sai no máximo um aviso por recorrência até alguém responder. Quem escolhe "Não repetir" não recebe aviso</li>
+      <li><strong>Lista sugerida pela IA e perfil da casa</strong>: em "Criar lista sugerida" você informa quantos adultos, pessoas da melhor idade, crianças e bebês moram na casa, as <strong>idades</strong> das crianças (em anos) e dos bebês (em meses), se quiser, <strong>dietas ou restrições alimentares</strong> (por exemplo, sem glúten, sem lactose ou vegetariana), o período da compra, os tipos de compra e as categorias que entram, e um texto livre opcional (não escreva nomes de pessoas). Esses dados, junto com os <strong>nomes dos produtos do catálogo da sua casa</strong>, vão ao serviço de IA (Anthropic) para montar a sugestão; o ShopNow não envia nomes de pessoas, e-mail nem identificador da sua conta. A sugestão <strong>nunca entra na lista sozinha</strong>: você confere e confirma na revisão. Se você marcar "Salvar como perfil da casa" (vem desmarcado), guardamos na casa, <strong>sem nomes</strong>, só as contagens, as idades, as dietas e as categorias que a casa não compra, para preencher o formulário da próxima vez; o período, o tipo e o texto livre nunca são salvos. Dieta e idade de criança podem ser dados sensíveis: por isso são opcionais, ficam só na sua casa e são apagados quando a casa fica sem membros. Guardamos também, por alguns dias, o resultado da sugestão em andamento para não cobrar duas vezes o mesmo pedido, e esse registro é apagado junto com a sua conta</li>
+      <li><strong>Lista a partir de um prato, receita ou marmitas</strong>: em "A partir de um prato" você digita o nome de um prato, cola uma receita ou informa os pratos das marmitas da semana (com a quantidade de cada e, se quiser, os gramas por marmita). Esse texto, junto com os <strong>nomes dos produtos do catálogo da sua casa</strong>, vai ao serviço de IA (Anthropic) para montar a lista de ingredientes; o ShopNow não envia nomes de pessoas, e-mail nem identificador da sua conta, e <strong>não guarda o texto</strong> que você digitou (só o resultado que você confirma na revisão, como itens comuns da lista). Se você escolher "Foto ou print" (quando disponível), a imagem ou o PDF da receita ou do cardápio é enviado ao mesmo serviço apenas para ler o texto e preencher o formulário; o arquivo <strong>não é guardado</strong> (um PDF grande fica no armazenamento por até um dia, só para a leitura, e é apagado logo depois). O resultado <strong>nunca entra na lista sozinho</strong>: você confere e confirma na revisão. Os registros de uso do serviço trazem só contagens e tempos, nunca o texto.</li>
+      <li><strong>Novidades e campanhas por notificação e e-mail</strong>: o ShopNow manda novidades do app e campanhas próprias (por exemplo, recursos novos e datas de compra como a Black Friday) por notificação no celular e por e-mail. São <strong>no máximo 1 notificação e 1 e-mail por dia, e nunca em dois dias seguidos</strong> por pessoa, só entre 10h e 20h, e nunca levam o conteúdo das suas listas nem o nome de ninguém. Para escolher quem recebe uma campanha usamos só dados da própria conta, como estar numa casa sozinho ou com outras pessoas, nunca o que está escrito nas listas. Você liga e desliga cada canal quando quiser em <strong>Conta › Notificações</strong>; todo e-mail traz o link "Não quero receber estes e-mails", que tira você da lista com um toque (e o botão "Cancelar inscrição" do seu programa de e-mail faz o mesmo). No cadastro, as duas opções vêm <strong>marcadas</strong> e você pode desmarcá-las antes de criar a conta; quem entra pela primeira vez com Google ou Apple na tela de entrada, sem ver as opções, também passa a receber, e pode desligar quando quiser. Em 19 de dezembro de 2026 ligamos os dois canais nas contas que estavam desligadas apenas por padrão, sem escolha registrada; quem já tinha desligado por conta própria continua fora. A notificação também depende da permissão de notificação do celular. O e-mail só vai para endereços confirmados; se você usa o "Ocultar meu e-mail" da Apple, a mensagem passa pelo encaminhamento da Apple. Guardamos na sua conta a sua escolha de cada canal e um <strong>histórico de cada escolha</strong> (canal, sim ou não, data e hora, a versão do texto que você viu, onde escolheu — cadastro, Notificações ou o link do e-mail —, a versão do app e o sistema do celular), para provar o que você escolheu</li>
+      <li><strong>Preferências guardadas só no aparelho</strong>: quais tipos de lista aparecem (mercado, presentes), quais mercados e lojas vêm marcados na busca de preços, quais destaques de campanha você fechou, em quais lojas a busca de presentes procura e como você prefere comprar um presente (aqui no app ou no site ou app da loja) e em quais listas de presentes você dispensou a sugestão de encerrar ficam no próprio aparelho, não vão para os nossos servidores e não mudam nada para os outros membros da casa</li>
+      <li>Quando o agente de compras é usado: preferências aprendidas por item (marca, tipo, embalagem), os produtos que alguém da casa tirou da frente com o X do card (só o nome do produto e quando, por item e mercado; guardamos os 10 mais recentes, que deixam de valer depois de 180 dias, e o produto sai da lista quando alguém o escolhe de novo), o progresso da sessão (inclusive os produtos encontrados nos mercados, com nome, preço, link e o endereço da foto publicada pelo próprio mercado) e o resumo do que foi comprado (produto, preço, mercado e o endereço da foto publicada pelo próprio mercado, que a lista usa para mostrar a miniatura do produto)</li>
+    </ul>
+
+    <p class="sub">Dados técnicos</p>
+    <ul>
+      <li><strong>Token de notificação</strong> do aparelho, gerado pelo Expo. Ele só é gerado depois que você autoriza as notificações: o app explica para que servem os avisos e só então mostra o pedido do celular ("Ativar avisos"); no iPhone, se você tocar em "Agora não", o app pede a <strong>autorização provisória</strong> do iOS, que não mostra pedido e faz os avisos chegarem em silêncio na Central de Notificações, onde o próprio iPhone pergunta se você quer mantê-los ou desligá-los (e você pode desligar a qualquer momento nos Ajustes do celular). Guardamos só no seu celular, nunca na sua conta, quando o app ofereceu os avisos e a sua resposta, para oferecer de novo no máximo uma vez. O token é usado para avisar os donos da casa quando um membro solicita uma compra, para avisar você quando sua entrada numa casa é aprovada, para avisar os donos quando é a hora de criar uma lista de recorrência e, só se você aceitou, para os lembretes de presentes e da lista escolar, para as novidades e campanhas do ShopNow, se você não as desligou, e para avisar você quando alguém da casa passa para você um item da lista escolar (o aviso leva o primeiro nome de quem passou e o nome do item, nunca o nome da lista, da escola ou do aluno, e sai no máximo uma vez a cada 3 minutos; para isso guardamos na sua conta apenas o horário do último aviso)</li>
+      <li>Qual casa está ativa na sua conta</li>
+      <li><strong>Verificação de autenticidade do aplicativo e do aparelho</strong> (Firebase App Check): ao se comunicar com os nossos servidores, o aplicativo pede à Apple (iOS) ou ao Google (Android) uma atestação de que é o ShopNow original, rodando num aparelho não adulterado, e envia ao Firebase o comprovante que recebe. O Firebase <strong>não guarda</strong> o material da atestação; o comprovante vale por um tempo limitado. Quem valida a atestação é a Apple ou o Google, conforme a política de cada um</li>
+      <li>Registros de funcionamento (logs) das funções no servidor, que não guardam o conteúdo das páginas nem os produtos</li>
+    </ul>
+    <p class="sub">Dados de uso e de funcionamento</p>
+    <ul>
+      <li><strong>Dados de uso do app</strong> — registramos eventos de funcionamento, como o cadastro (com a forma de entrada — e-mail, Google ou Apple — e a resposta de "Como você conheceu o ShopNow?", se você respondeu, no cadastro ou depois do primeiro acesso, e, no Android, o canal, o meio e a campanha do link pelo qual você baixou o app — nunca a peça nem o código de indicação), a criação de uma casa, o toque em "Compartilhar" do código de convite (só a casa, se o código é de dono ou de convidado e se o compartilhamento foi feito ou cancelado, quando o celular informa — nunca o código, a mensagem, o aplicativo escolhido nem para quem foi), o pedido de entrada numa casa e a aprovação de membros, a abertura do app, a criação, a conclusão e o apagamento de listas (só a casa, a lista e a hora, nunca o nome da lista), a adição de itens (e se o item veio do catálogo, foi digitado ou veio da lista anterior) e, na busca de itens, por qual caminho o item foi adicionado (busca, categorias, usados recentemente ou nome digitado), se ele tem especificação ou marca, e quando uma busca não encontrou nada — sem guardar o que foi digitado —, no "Colar lista", só quantas linhas foram divididas, quantas tiveram a medida separada e quantas sugestões de quantidade ou de grafia apareceram e foram aceitas (contagens, nunca o texto), na tela de escolha do agente, só se o item tem especificação e quantos produtos de outra categoria foram colocados no fim da fileira (contagens, nunca os nomes), a marcação de itens como comprados, o início e o fim de uma sessão do agente de compras, a leitura do carrinho do mercado ao fechar a compra (só se deu para ler e quantas linhas o carrinho tinha e quantas não eram da lista — nunca o nome, a marca nem o preço dos produtos) e o que você fez com um item de fora (trouxe para a lista, tirou do carrinho ou pediu para não comprar agora, e se o app conseguiu conferir isso), o resultado do login no site de um mercado (se o app conseguiu confirmar que você entrou na sua conta e, se não, se o site mostrou que você não estava logado ou se não deu para conferir, e a forma de entrada no site quando o app consegue saber — Google ou outra, nunca a sua conta), o que você fez com as opções que o agente mostrou (se ficou com a sugerida, trocou, pulou ou buscou de novo, a posição do produto escolhido e se a diferença de preço para a segunda opção foi pequena ou grande — nunca o nome nem o preço do produto), quanto tempo você ficou na tela de escolha e como saiu dela, os mercados que você incluiu ou tirou da busca, quando o app volta ao primeiro plano depois de abrir o aplicativo ou o site de uma loja, e se a unidade de um item da lista ficou vazia ou tem número — nunca o texto —, as telas do app que você abre, em que ordem e por quanto tempo, e os toques nos botões, identificados por um nome técnico fixo do botão, nunca pelo que está escrito na tela ou pelo que você digitou (nas telas de login, de código de convite, de membros, de lojas e nas que mostram nome de pessoa ou de aluno, só registramos que a tela foi aberta), o tempo de carregamento (na busca do agente, quanto levou cada etapa da busca de um item numa loja — só durações e contagens, com a versão do app e o sistema do celular, nunca o que foi buscado), quando você sai do app com uma busca do agente em andamento, se o sistema deixou a busca continuar, por quanto tempo você ficou fora, quantas buscas terminaram ou estouraram o tempo nesse período e se faltou internet (só tempo e contagens, nunca o que foi buscado nem o que você fez fora do app), nas buscas em lojas (pelo agente ou pelo "Buscar preços"), o <strong>modelo do aparelho</strong> (por exemplo, "iPhone15,3"), a <strong>versão do sistema</strong> (só o número principal) e o <strong>tipo de conexão</strong> (Wi-Fi ou dados móveis), sem localização e sem identificador do aparelho, e, quando uma loja recusa o acesso automático, há quanto tempo isso tinha acontecido antes neste aparelho (só a faixa de tempo; a hora fica guardada só no seu celular), quando o sistema do celular encerra a página de uma loja dentro do app (durante a busca, a adição ao carrinho, o pagamento ou uma parada, ao conectar ou desconectar uma conta ou numa busca em lojas dos presentes e do material escolar), qual era a loja, em que etapa você estava, há quanto tempo tinha começado, quantas páginas de loja estavam abertas, se o app estava em segundo plano, o <strong>modelo do aparelho</strong> e, no Android, se a página falhou ou foi encerrada por falta de memória (nunca o endereço da página, nome de item nem texto), quando a página de uma loja fica presa ou para de responder na hora de fechar a compra, só qual era a loja e o tipo do problema (um aviso do próprio site, uma foto ampliada, outro ou sem resposta; nunca o endereço da página nem texto), os toques em links de parceiros, a quantidade de itens e o valor do carrinho, o uso da lista de presentes (as buscas, com a <strong>faixa</strong> do orçamento e nunca o valor, as consultas de preço, a loja do produto escolhido e o toque em "Comprar", com o <strong>código do presente</strong> (um identificador, nunca o nome nem o texto) e a <strong>versão do app</strong>; o "Fechar tudo" (a loja, quantos presentes, quantos entraram no carrinho, se a loja pediu login ou verificação e quanto tempo levou — nunca os nomes nem os links) e a confirmação de um pedido (a loja e quantos presentes, nunca o valor); a criação de uma lista com a ocasião e quem pode vê-la, a abertura da lista (e se ela tem um orçamento total, nunca o valor), a adição de presentes — se têm orçamento e produto, e quantas pessoas a lista tem, nunca os nomes —, a mudança de quem pode ver a lista, e a escolha e a marcação como comprado, com a loja e o último preço consultado do produto; o resultado de um link de produto colado — a loja e se deu certo, nunca o link —; o toque num produto da busca para compará-lo com as outras lojas — a loja dele e em quantas outras lojas apareceu um parecido, nunca os nomes dos produtos —; e quando um cupom é informado ou tirado, só se foi em reais ou em porcentagem, nunca o valor), a exibição e o toque nos destaques de campanha, a sua resposta aos lembretes (de presentes e da lista escolar), o fato de um item da lista escolar ter sido passado para outra pessoa da casa (só a casa, a lista e quem passou, nunca o item, o nome de quem recebeu nem o das pessoas), o toque numa notificação (só o tipo dela), a sua resposta à oferta "Ativar avisos" (só se foi na entrada, no "Solicitar compra" ou numa lista nova e se você ativou, recusou, adiou ou ficou com a autorização provisória — nunca a lista nem o seu nome), o envio de uma novidade ou campanha para você (só qual campanha e se foi por notificação ou e-mail) e a saída da lista de e-mails, o uso da lista de recorrência (quantos itens ela tem, de onde veio o item e se uma sugestão foi aceita ou dispensada — nunca o nome do item), o uso do "Esquecer minhas escolhas" (só em quantas casas) e, quando a verificação automática que confirma que o pedido partiu mesmo do ShopNow não consegue se completar no seu aparelho, o <strong>motivo técnico</strong> dessa falha (um código do sistema, sem nenhum texto e sem nada do que você fez). Todos esses eventos levam a <strong>versão do app</strong>, o <strong>sistema do celular</strong> (iPhone ou Android), um código da visita ao app, que muda a cada visita, e um código do próprio evento, que serve para não contá-lo duas vezes. Os que ainda não foram enviados, por falta de internet, por exemplo, ficam guardados no seu aparelho até o próximo envio. Esses eventos vão ligados a um <strong>identificador pseudônimo</strong> (um código que não é o seu nome, nem o seu e-mail, nem o identificador da sua conta, e que não dá para converter de volta sem uma chave secreta guardada só no nosso servidor) e à casa. Para medir o uso desde o início do app, também copiamos para esses registros as <strong>datas</strong> em que casas, membros, listas e itens já existentes foram criados e, dos resumos de compra do agente já existentes, o <strong>mercado</strong> e os <strong>valores</strong> do que foi escolhido e do que foi marcado como comprado em cada um, ligados ao mesmo identificador pseudônimo. <strong>Eles não incluem</strong> nomes de produtos, nomes de casas ou de pessoas, e-mail, telefone, mensagens do chat, o conteúdo das páginas dos mercados nem endereço. Uma vez por dia, também registramos, ligados ao mesmo identificador pseudônimo, a <strong>data de criação da conta</strong>, a <strong>data do último login</strong>, a <strong>data do último uso do app</strong>, a forma de entrada (e-mail, Google ou Apple) e se a conta está desativada, lidos do Firebase Authentication, e totais diários de casas, listas e itens que <strong>não identificam ninguém</strong>. A lista de contas é refeita todo dia, então uma conta excluída sai dela na rodada seguinte. Para medir as vendas por tipo de lista, copiamos também uma vez por dia para essa base: dos <strong>presentes marcados como comprados</strong>, os identificadores da casa, da lista e do item, a loja, a data do "Comprei", o <strong>preço que você informou</strong> (ou a parte deste presente, quando você informou um total para vários), o último preço consultado do produto escolhido e a marca de preço dividido; e, dos <strong>itens das listas de material escolar</strong>, os identificadores da casa, da lista e do item, a categoria, o estado, a quantidade, se é de uso coletivo, a loja, o <strong>preço que você informou no "Comprei"</strong> e as datas. Essas duas cópias <strong>não levam</strong> a ideia do presente, nomes de pessoas, de listas, de produtos, de escolas ou de alunos, links, vendedor nem o identificador da sua conta. Cada uma é <strong>substituída por inteiro todo dia</strong>, então o que foi desmarcado ou apagado no app sai dela na rodada seguinte</li>
+      <li><strong>Primeira abertura do app</strong> (a partir da versão 1.5.8) — na primeira vez que o app instalado é aberto sem nenhuma conta conectada, ele avisa o nosso servidor uma única vez, para sabermos quantas instalações chegam até o cadastro. Vão só o sistema do celular (iPhone ou Android), a versão do app, se é uma instalação nova ou uma atualização e, no Android, o canal e a campanha do link nosso pelo qual você baixou. <strong>Não vão</strong> identificador da conta ou do aparelho, código de indicação nem a peça do link. Se o app for apagado e instalado de novo, conta outra vez. Como em qualquer acesso pela internet, o provedor de hospedagem mantém registros técnicos da requisição por até 30 dias.</li>
+      <li><strong>Fotos de produtos</strong> — quando a foto de um produto aparece nos preços, o endereço público dessa foto no site do mercado é enviado aos nossos servidores, que guardam uma cópia para exibi-la a todos os usuários. Também entra aí a foto de produto que você tirar na prateleira com a câmera do app (nunca a escolhida na galeria), quando a IA confirma que ela mostra só o produto (ver "Foto da etiqueta e do produto", na seção 4). Só a foto do produto e o mercado são guardados; nada que identifique você</li>
+      <li><strong>Consulta de preços ("Ver preços")</strong> — quando você consulta, compara ou escolhe preços numa lista, registramos que isso aconteceu e só números e códigos: a casa e a lista, a visão aberta, quais mercados responderam, quantos produtos foram achados, quanto tempo levou e se você escolheu ou desfez uma escolha, ligados ao seu identificador pseudônimo. Do CEP guardamos <strong>só os 3 primeiros dígitos</strong> (a região), nunca o CEP inteiro. <strong>Não</strong> registramos o nome dos produtos, o que você digitou, senhas ou cookies dos mercados, e-mail nem endereço. Consultar um preço não é uma compra e não é tratado como tal</li>
+      <li><strong>Preços compartilhados de forma anônima</strong> — quando você marca no agente que comprou um produto, guardamos o <strong>nome do produto</strong> (por exemplo, "Arroz Tio João 1kg"), o <strong>mercado</strong> e o <strong>preço</strong>, e os mesmos dados dos produtos equivalentes que o agente comparou em outros mercados, numa base de preços única para todos os usuários. <strong>Também entram nessa base os produtos que o agente mostrou na busca</strong>, na lista de mercado e na lista de material escolar, e os produtos que <strong>a consulta de preços (“Ver preços”) mostrou</strong> quando você toca em buscar ou atualizar os preços (o nome do produto, o preço e a loja que a página mostrou, mesmo que você não os tenha comprado; nunca o nome que você digitou para buscar), e o preço que você salvar a partir da <strong>foto da etiqueta</strong> numa loja física (com os três primeiros dígitos do CEP ativo da casa, separado do preço dos sites). Essa base <strong>não leva a casa, a lista, o seu nome, o seu e-mail nem o que você digitou</strong>: só o produto, o mercado, o preço e a data, e não dá para saber quem comprou ou buscou. <strong>Localização aproximada:</strong> como o preço de alguns mercados muda conforme a região, o app envia os <strong>três primeiros dígitos do CEP</strong> que estava ativo no site do mercado (nunca o CEP inteiro); nosso servidor usa esses três dígitos só para separar “região de referência” de “outras regiões” e <strong>os descarta na hora, sem guardá-los</strong>. Os preços de quem está com a conta do mercado conectada podem entrar na base; o preço do link compartilhado de uma lista escolar não entra. <strong>Material escolar:</strong> o produto que o agente comprou ou comparou numa lista de material escolar entra numa base de preços própria, ligado ao item do catálogo escolar (por exemplo, “Caderno universitário”) ou ao ISBN do livro, só com o <strong>nome do produto, a loja, o preço e a data</strong>; <strong>nunca a escola, a série, o nome do aluno, a casa nem a lista</strong>, e também não dá para saber quem comprou. Do mesmo modo, os produtos de mercado são agrupados pelo item do catálogo (por exemplo, “Arroz”). Esses preços ficam guardados por até <strong>90 dias</strong> sem atualização. Para impedir que uma única pessoa defina um preço, guardamos por até <strong>30 dias</strong> um registro de cada amostra com um <strong>código pseudônimo</strong> seu (que não é o seu nome, o seu e-mail nem o identificador da sua conta e que só o nosso servidor lê). Esses preços alimentam a nossa análise e não são mostrados a outros usuários nessa forma; o registro por produto é apagado depois de <strong>90 dias</strong> sem atualização</li>
+      <li><strong>Preço do dia</strong> — o ShopNow guarda, por mercado e por produto, o <strong>preço de referência do dia</strong> (nome do produto, mercado, região de referência, preço e data). Ele vem de uma leitura feita por uma conta de serviço do próprio ShopNow nos sites dos mercados e, onde essa leitura não chega, do conjunto anônimo de preços que os usuários viram na busca do dia. O app mostra esse preço, na tela “Ver preços” de um item, a todos os usuários, junto com o que a sua casa viu. <strong>Não leva a casa, a lista, o seu nome, o seu e-mail nem qualquer dado seu</strong>, não dá para saber de quem veio e é apagado depois de <strong>3 dias</strong>. Ele é de referência e pode variar por loja e por endereço. Para material escolar, o preço de referência pode vir de uma papelaria (a Kalunga), lido do mesmo modo e nas mesmas condições</li>
+      <li><strong>Preços que o agente viu para a sua casa</strong> — quando o agente busca um item da sua lista, guardamos, para cada mercado, o <strong>nome do produto</strong> e o <strong>preço</strong> que ele viu (o escolhido ou o sugerido, e alguns outros da mesma busca), com a data, para mostrar a você na tela "Ver preços". Esse registro fica na sua casa, é visível só para os membros dela e <strong>não leva o seu nome nem o seu e-mail</strong>; esse registro da casa em si <strong>não</strong> é a base de preços compartilhados de forma anônima: o que o app envia para ela (o produto, o mercado, o preço e a data, sem a casa) está descrito em “Preços compartilhados de forma anônima”. Quando é você quem <strong>informa um preço</strong> (o preço, o mercado, o produto e a quantidade que você digitou ou fotografou), o registro guarda também o <strong>identificador da sua conta</strong> (nunca o nome nem o e-mail), só para que <strong>só você</strong> possa corrigir ou excluir esse preço depois; os outros membros da casa veem apenas que o preço foi informado na casa</li>
+      <li><strong>Relatórios de falha</strong> — quando o app trava ou encontra um erro, ele envia um relatório técnico pelo <strong>Firebase Crashlytics</strong> (Google): modelo do aparelho, versão do sistema e do app, o trecho do código onde o erro aconteceu e um código aleatório da instalação do app (que serve só para contar quantos aparelhos tiveram a mesma falha). O relatório vai <strong>sem identificar você</strong>: não mandamos nome, e-mail nem o identificador da sua conta. Quando a falha é do agente de compras, o relatório leva também o código da sessão do agente, o mercado e a etapa em que ela parou e, quando o site demorou a responder, qual passo da página o app esperava, quanto tempo esperou e se o app estava em segundo plano (nada do que você digitou ou viu na página)</li>
+      <li><strong>Uso de inteligência artificial</strong> — de cada chamada ao serviço de IA do agente e da ajuda da lista de presentes, registramos só números: quantidade de tokens (o tamanho do pedido e da resposta), tempo de resposta e custo. <strong>O conteúdo</strong> do que foi enviado ou respondido <strong>não</strong> entra nesse registro</li>
+    </ul>
+
+    <p class="sub">Dados que ficam só no seu aparelho</p>
+    <ul>
+      <li>Sua sessão nos sites dos mercados (cookies e dados do site), quando você conecta uma conta de mercado. Ela fica no aparelho até você desconectar o mercado, sair do ShopNow, excluir a conta ou outra pessoa entrar no ShopNow neste aparelho — <strong>nós não recebemos esses dados</strong></li>
+      <li><strong>Sua senha do mercado e seus dados de pagamento nunca são lidos pelo aplicativo.</strong> O login e o pagamento acontecem no site do mercado, dentro de uma janela de navegação, e quem digita é você</li>
+      <li>Sua sessão nas lojas da busca de presentes (Mercado Livre, Carrefour, Amazon, Magazine Luiza e Shopee), quando a loja pede que você entre na sua conta ou faça uma verificação e você faz isso na tela dela, dentro do app, e os cookies que a própria loja grava nessa visita (inclusive o que marca a visita como vinda do ShopNow, abaixo). Ela fica no aparelho até você sair do ShopNow, excluir a conta ou outra pessoa entrar no ShopNow neste aparelho — <strong>nós não recebemos esses dados</strong></li>
+      <li>A preferência de tema (claro ou escuro)</li>
+      <li>Os <strong>dados de uso ainda não enviados</strong> (até 200 eventos, dos descritos em “Dados de uso do app”), ligados à sua conta. Eles saem do aparelho quando são enviados ao nosso servidor, e são apagados sem envio depois de 24 horas, quando você sai da conta ou a exclui, ou quando outra pessoa entra no ShopNow neste aparelho</li>
+      <li><strong>Cópia para abrir o app sem internet</strong>: o nome da casa em uso, o seu papel nela, as listas de compra abertas (até 5, as mais novas) com os itens delas (nome, quantidade, observação, quem pediu e quem comprou, pelo identificador interno, e o preço lido do carrinho, quando houver) e a categoria dos produtos desses itens. É uma cópia do que já está na sua casa; <strong>nada novo é enviado para nós</strong>. Ela é apagada quando você sai do ShopNow, exclui a conta ou outra pessoa entra no ShopNow neste aparelho, e quando o app volta a ter internet e vê que você não faz mais parte da casa. <strong>Sem internet, quem foi removido da casa ainda vê essa cópia</strong> até o aparelho se conectar de novo. As marcações de item comprado feitas sem internet também ficam no aparelho até serem enviadas</li>
+    </ul>
+
+    <p class="sub">Escolas que enviam a lista de material pelo site</p>
+    <p>A página <strong>shopnowapp.com.br/escolas/</strong> recebe, sem cadastro, a lista de material de uma escola. Tratamos:</p>
+    <ul>
+      <li>O <strong>e-mail de quem envia</strong> (para avisar que recebemos, mandar o link em que a escola confere e aprova as listas e dizer se elas foram publicadas ou recusadas, com o motivo) e a <strong>escola, as séries e o ano letivo</strong> informados. Um mesmo envio pode ter <strong>várias turmas</strong> (uma série por vez, com até 3 arquivos cada)</li>
+      <li>Os <strong>arquivos enviados</strong> (até 3 fotos ou PDFs). Pedimos que não tragam nome de aluno nem de outra pessoa</li>
+      <li>Para limitar envios repetidos, um <strong>código derivado do endereço IP e do e-mail</strong>, que não permite voltar a eles; o IP em si não é guardado nem enviado a terceiros</li>
+      <li>Cada arquivo é conferido por uma pessoa da equipe do ShopNow <strong>antes</strong> de qualquer leitura automática. Só depois dessa aprovação o arquivo é lido pela IA da Anthropic, que transforma a lista em itens; a equipe confere os itens antes de publicar</li>
+      <li>Depois da nossa conferência, mandamos à escola, por e-mail, um <strong>link de revisão</strong>: quem tem o link corrige a lista (nome, quantidade, unidade e detalhes dos itens; acrescenta ou apaga itens), aprova ou pede para não publicar. A lista aprovada leva o selo "Enviada pela escola". <strong>Se a escola não responder em 2 dias</strong>, publicamos a lista que conferimos, com o selo "Conferida pelo ShopNow", e a escola pode rever depois pelo mesmo link</li>
+      <li>A <strong>lista publicada</strong> tem só a escola, a série, o ano letivo e os itens. Ela fica pública em um link do site para a escola divulgar às famílias, e pode ser usada no app. Ao publicar, mandamos à escola, no mesmo e-mail, um <strong>texto pronto com os links das listas</strong> para ela enviar aos pais. O e-mail de quem enviou <strong>nunca</strong> é publicado</li>
+    </ul>
+
+    <p class="sub">Alexa</p>
+    <p>Se você vincular a sua conta do ShopNow à skill "ShopNow" da Alexa, pode pedir por voz para pôr um item na lista aberta da casa que escolheu no vínculo. Nesse caso:</p>
+    <ul>
+      <li><strong>Não recebemos a sua voz.</strong> A Amazon grava, transcreve e guarda o áudio pela política dela (você vê e apaga as gravações no app da Alexa). Recebemos só o pedido já transcrito: o nome do item e, se você disse, a quantidade, a unidade, a marca e o nome da lista, além de identificadores pseudônimos da Amazon e da skill</li>
+      <li><strong>O item fica no seu nome</strong>, como se você o tivesse digitado, mesmo que outra pessoa perto do aparelho tenha falado. A skill só acrescenta itens: não lê a lista em voz alta, não tira nem marca itens e não pede a compra</li>
+      <li>A Alexa repete o item e o título da lista para confirmar. Ela <strong>nunca diz</strong> nome de pessoa, e-mail, nome de outra casa, código de convite, presente nem lista escolar</li>
+      <li>Para vincular, você entra numa página do ShopNow com o seu e-mail e senha, ou com Google ou Apple, e escolhe a casa. Guardamos o <strong>vínculo</strong> (a sua conta e a casa escolhida) e códigos de acesso que só servem para a skill, guardados de forma que não podem ser lidos de volta. A Amazon guarda esses códigos para falar com o ShopNow</li>
+      <li>Para limitar tentativas de senha nessa página, um <strong>código derivado do endereço IP e do e-mail digitado</strong>, que não permite voltar a eles, com a contagem de tentativas e a hora em que ela começou; o IP em si não é guardado nem enviado a terceiros</li>
+      <li>A skill não é dirigida a crianças</li>
+    </ul>
+
+    <p class="sub">Assistentes de IA (ChatGPT, Gemini, Muse e Grok)</p>
+    <p>Se você conectar a sua conta do ShopNow a um desses assistentes, pode pedir a ele para ver as listas de mercado abertas da casa que escolheu e para adicionar itens nelas. Nesse caso:</p>
+    <ul>
+      <li><strong>O que o assistente recebe do ShopNow</strong>, quando você pede algo sobre a lista: o título das listas de mercado abertas dessa casa, quantos itens faltam e, em cada item, o nome, a quantidade, a unidade e se já foi comprado. Isso inclui itens que outras pessoas da casa puseram, sem dizer quem foi. Não enviamos nome de pessoa, e-mail, preço, observação do item, código de convite, lista de presentes nem lista escolar</li>
+      <li><strong>O que recebemos do assistente</strong>: só o pedido já pronto (qual lista e quais itens, com quantidade e unidade). Não recebemos a sua conversa. A empresa do assistente trata a conversa e o que recebeu do ShopNow pela política dela, inclusive fora do Brasil</li>
+      <li><strong>O item fica no seu nome</strong>, como se você o tivesse digitado. O assistente não apaga, não edita, não marca como comprado, não conclui a lista e não compra</li>
+      <li>Para conectar, você entra numa página do ShopNow com o seu e-mail e senha, ou com Google ou Apple, e escolhe a casa. Guardamos o <strong>vínculo</strong> (o assistente, a sua conta, a casa escolhida e a data do último uso) e códigos de acesso guardados de forma que não podem ser lidos de volta. O assistente guarda esses códigos para falar com o ShopNow; ele não recebe a sua senha</li>
+      <li>Para limitar tentativas de senha nessa página, usamos o mesmo <strong>código derivado do endereço IP e do e-mail digitado</strong> descrito acima, na parte da Alexa</li>
+    </ul>
+
+    <p class="sub">WhatsApp (piloto)</p>
+    <p>Se você vincular o seu número ao assistente do ShopNow no WhatsApp, pode mandar mensagens de texto para pôr itens na lista aberta da casa escolhida e perguntar o que falta. Nesse caso:</p>
+    <ul>
+      <li>A mensagem passa pela <strong>Meta (WhatsApp)</strong>, que a trata pela política dela. Recebemos o texto que você mandou e o seu número, só para responder; <strong>não guardamos o texto da mensagem nem o seu número</strong>: guardamos apenas o vínculo (a sua conta, a casa escolhida e uma versão do número que não pode ser lida de volta) e os itens que você pediu, que ficam no seu nome na lista. Quando você pede para criar uma lista e já existe uma aberta, guardamos por até 10 minutos, só para esperar a sua escolha, o nome da lista e os itens já separados, e apagamos em seguida</li>
+      <li>O texto é lido por inteligência artificial (Claude, da Anthropic) só para separar os itens, sem o seu nome nem dados da casa</li>
+      <li>Só entendemos texto: áudios, fotos e documentos não são baixados. O assistente não funciona em grupos</li>
+      <li>Para vincular você gera um código no app (vale 10 minutos, uso único, guardado de forma que não pode ser lido de volta). Ao mandar o código, criamos um <strong>pedido</strong> que um dono da casa precisa aceitar no app; o pedido guarda a sua conta, a casa, <strong>os 4 últimos dígitos do seu número</strong> (só para o dono reconhecer quem pediu) e <strong>o número completo</strong>, só para avisar você no próprio WhatsApp quando o dono aceitar ou recusar, dentro das 24 horas em que o WhatsApp permite responder. O pedido, com o número, é apagado ao ser aceito, recusado ou em 24 horas, e o número completo não fica no seu vínculo, nem em registros ou métricas. Os donos da casa veem o seu nome e os 4 dígitos (nunca o número inteiro), e podem remover a casa do seu vínculo. Para desvincular, mande "sair" no WhatsApp ou use o app</li>
+      <li>O recurso é um piloto fechado e não é dirigido a crianças</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Para que usamos</h2>
+    <ul>
+      <li>Autenticar você e manter a sessão ativa</li>
+      <li>Criar e sincronizar listas de compra entre os membros da mesma casa</li>
+      <li>Organizar listas de presentes, mostrar o orçamento, o valor previsto e o que já foi comprado, e consultar o preço do produto escolhido na loja quando você pede. O nome das pessoas presenteadas e os produtos <strong>não</strong> entram nos dados de uso</li>
+      <li>Organizar as listas de material escolar, dividir quem compra cada item entre as pessoas da casa e mostrar o que falta</li>
+      <li>Receber, conferir e publicar as listas de material enviadas pelas escolas, e responder a quem enviou</li>
+      <li>Com a memória dos presentes, ordenar as opções de presente pelo que você costuma escolher e dar essas pistas à ajuda da IA</li>
+      <li>Com os produtos dos seus pedidos nas lojas, se você pedir a leitura, ordenar os resultados das suas buscas no agente</li>
+      <li>Avisar os donos quando uma compra é solicitada e o membro quando sua entrada é aprovada</li>
+      <li>Se você pediu, mandar lembretes de Black Friday e Natal ligados às suas listas de presentes e lembretes da volta às aulas ligados às suas listas escolares</li>
+      <li>Mandar novidades e campanhas do próprio ShopNow por notificação e e-mail, com o limite de frequência e a saída descritos na seção 2</li>
+      <li>Recuperar a senha por e-mail e confirmar a posse do e-mail no cadastro</li>
+      <li>Fazer funcionar o agente de compras, quando ele está liberado para você</li>
+      <li>Proteger o serviço contra uso indevido, confirmando que as requisições vêm do aplicativo ShopNow original</li>
+      <li>Com os dados de uso, os relatórios de falha e os números de uso de IA: corrigir erros, melhorar a estabilidade e o funcionamento do agente e medir o desempenho do produto e das parcerias com os mercados</li>
+    </ul>
+    <p><strong>Base legal:</strong> o que é necessário para o app funcionar para você (conta, casas, listas, notificações e o agente) se apoia na execução do contrato (art. 7º, V, da LGPD). Os dados de uso, os relatórios de falha e os números de uso de IA se apoiam no nosso <strong>legítimo interesse</strong> (art. 7º, IX) de manter o app estável e entender como ele é usado; por isso eles são pseudonimizados ou anônimos, nunca levam o conteúdo das suas listas nem das suas conversas, e você pode se opor a eles pelo e-mail de contato. Os lembretes de presentes e da lista escolar se apoiam no seu <strong>consentimento</strong> (art. 7º, I), que você dá no "Sim, quero" e retira quando quiser em Conta › Preferências. As novidades e campanhas se apoiam no nosso <strong>legítimo interesse</strong> (art. 7º, IX) de divulgar o próprio ShopNow a quem já usa o app, nas contas criadas antes de o cadastro mostrar essa escolha, e no seu <strong>consentimento</strong> (art. 7º, I), marcado no cadastro, nas contas criadas depois; nos dois casos você pode sair a qualquer momento, de graça, em Conta › Notificações ou pelo link de todo e-mail.</p>
+    <p>Não usamos seus dados para publicidade de terceiros: as únicas mensagens de divulgação são as novidades e campanhas do próprio ShopNow, que você pode desligar. Não fazemos perfilamento para terceiros e <strong>não vendemos dados pessoais</strong>.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> O agente de compras</h2>
+    <p>O agente é um recurso opcional, liberado conta a conta. Quando você o usa:</p>
+    <ul>
+      <li><strong>Você navega no site do mercado dentro do aplicativo.</strong> O login é feito por você, na tela do próprio mercado; o app aproveita essa sessão enquanto o agente trabalha e <strong>para no pagamento</strong>, devolvendo o controle a você</li>
+      <li><strong>Câmera nas páginas dos mercados, só para o reconhecimento facial do Mercado Livre.</strong> Quando o Mercado Livre pede o reconhecimento facial para confirmar o seu login, a página dele, aberta dentro do app, pode usar a câmera — e o celular pede a sua permissão antes. O vídeo vai da câmera direto para o Mercado Livre: <strong>o ShopNow não grava, não vê e não envia esse vídeo a ninguém</strong>, e o tratamento dele segue a política do Mercado Livre. Só a página do reconhecimento facial do Mercado Livre recebe a câmera: os sites dos outros mercados, e as demais páginas, não têm acesso a ela, e nenhuma página tem acesso ao microfone. Você pode retirar a permissão a qualquer momento em Ajustes › ShopNow › Câmera (iPhone) ou em Configurações › Apps › ShopNow › Permissões (Android)</li>
+      <li><strong>No Atacadão, enviamos ao próprio Atacadão o CEP da compra.</strong> Lá o preço e o estoque dependem da loja. Se o site ainda não tiver entrega escolhida, o app abre o site do Atacadão com o <strong>CEP que está escolhido no app</strong> (um dos CEPs salvos da casa) no endereço da página, para o site escolher a entrega por ele. Vai <strong>só o CEP</strong>, sem número, complemento ou nome; o Atacadão o trata pela política dele. Se o site já tiver uma escolha, nada é enviado, e você pode trocá-la no próprio site</li>
+      <li><strong>Enviamos um retrato da página para a Anthropic</strong> (empresa do modelo Claude, nos Estados Unidos), que decide o próximo passo da busca. Esse retrato tem o endereço da página, o título, o texto visível, a descrição dos elementos da página e a lista de produtos encontrados. Junto vai o que você pediu: o nome do item e, se você escreveu, a especificação dele na observação (por exemplo, "sem caroço"); o que você escreve como marca da observação também pode ir; e, se alguém da casa tirou produtos daquele item com o X do card, o nome de até dois deles, para a IA não sugeri-los de novo</li>
+      <li><strong>Antes de enviar, removemos o que tem forma de dado pessoal</strong>: e-mail, CPF, CNPJ, telefone, CEP e número de cartão são substituídos por marcadores. Campos de senha e de cartão nunca entram no retrato, e o app nunca lê o conteúdo digitado em campo nenhum. Um limite honesto: um nome próprio ou um endereço escrito por extenso na página podem passar, porque não têm forma reconhecível automaticamente</li>
+      <li><strong>Cookies, senhas e dados de pagamento nunca são enviados</strong> à Anthropic nem aos nossos servidores</li>
+      <li>O tratamento dos dados enviados segue também a política da Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+      <li><strong>Ao fechar a compra, o app lê o carrinho do mercado, só no seu aparelho.</strong> Ele lê os produtos, as quantidades e os preços que estão no carrinho do site (e, no Carrefour, o aviso de pedido mínimo) para avisar se há itens que não são desta lista. <strong>Essa leitura não é enviada à Anthropic nem aos nossos servidores.</strong> Enquanto o pagamento está na tela, o app volta a olhar o carrinho de tempos em tempos, sem tocar na página. Só entra na lista o que você pedir (por exemplo, "Pôr na minha lista") ou confirmar na conferência do "Já paguei", e a quantidade de um item da lista só muda quando você escolhe ou confirma a do carrinho — e, quando o carrinho mostra o preço do produto de forma clara, esse preço (o que o carrinho exibia, antes de frete e cupom) é guardado junto do item, visível só para os membros da casa, e não é usado em nenhuma comparação com outras casas —, e só sai do carrinho do site o que você confirmar, um item por vez. No Mercado Livre o app também lê se cada item do carrinho está marcado para a compra e, só quando você toca em "Não comprar agora" (ou em "Desfazer"), desmarca ou marca de novo aquele item no site</li>
+      <li><strong>Link de afiliado:</strong> quando ativado para um mercado, a sessão abre uma vez um link de afiliado daquele mercado antes de começar a busca. Isso informa ao mercado que a visita veio do ShopNow e pode gerar comissão. Nenhum dado seu é enviado nesse link</li>
+      <li><strong>Mercado Livre escolhido por você</strong> (quando ligado para a sua conta): o agente não busca nem monta carrinho no Mercado Livre; quem escolhe o produto é você. Numa versão, o app abre a busca do item numa tela do Mercado Livre dentro dele e, quando você toca em "Usar este" na página de um produto, guarda o link e o nome desse produto (e, se a opção de preço estiver ligada, lê uma vez o preço e o título dessa página) só no aparelho, durante a sessão. Na outra, o app abre a busca no app do Mercado Livre ou no navegador e, ao voltar, pergunta se você pôs o item no carrinho; se você tocar em "Colar link", ele lê a área de transferência <strong>só nesse toque</strong> e, quando o link é curto do Mercado Livre, consulta o endereço final dele, sem cookies. Ao nosso servidor vai só que você usou o recurso e o que tocou (sem link, nome do produto ou preço)</li>
+    </ul>
+    <p><strong>Ajuda da IA na lista de presentes.</strong> Quando você usa o "Refinar" da busca de um presente, conversa sobre o presente ou pede "Ideias com a IA" para uma pessoa da lista:</p>
+    <ul>
+      <li><strong>Enviamos à Anthropic</strong> (empresa do modelo Claude, nos Estados Unidos) a ideia do presente, o orçamento, o que você escreveu, as opções que estão na tela (nome do produto, loja e preço), as últimas mensagens da conversa e, se houver, um resumo da sua memória dos presentes (lojas e palavras que você costuma escolher). A resposta é um novo termo de busca ou uma mensagem curta. Nas <strong>Ideias com a IA</strong>, vão o que você escreve sobre a pessoa (como idade e do que ela gosta), o orçamento dela, se houver, e as ideias de presente que já estão na lista dela, <strong>sem o nome dela</strong>; a resposta é uma mensagem curta com até 5 ideias, e só a ideia que você tocar vira um presente da lista</li>
+      <li><strong>O nome da pessoa presenteada não é enviado.</strong> O app não manda esse campo, e um primeiro nome comum que você escreva no texto é trocado por "[nome]" antes do envio. Um limite honesto: um nome raro escrito por extenso pode passar</li>
+      <li><strong>Nada disso fica guardado no nosso servidor</strong>: a conversa fica só no seu aparelho, e o servidor só conta quantas vezes a ajuda foi usada, para os limites de uso</li>
+      <li>O tratamento dos dados enviados segue também a política da Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+    </ul>
+    <p><strong>Comparar se um produto é o item da lista.</strong> Para mostrar o selo de "mais barato" só entre produtos que servem para o mesmo item (quando essa comparação estiver ligada), o app primeiro compara no próprio aparelho; quando não tem certeza:</p>
+    <ul>
+      <li><strong>Enviamos à Anthropic</strong> (empresa do modelo Claude, nos Estados Unidos), por uma função do ShopNow, só o <strong>nome do item da lista</strong>, a <strong>categoria</strong> dele e o <strong>nome do produto</strong> como a loja publica, para a IA dizer se o produto é o mesmo, um substituto ou outro produto. Não vão o nome da casa, de pessoas, a lista, o preço nem identificador da sua conta</li>
+      <li>A resposta (só a classe do par, sem dado da casa) fica guardada no nosso servidor por até 180 dias e vale para qualquer casa, para não perguntar de novo o mesmo par</li>
+      <li>O tratamento dos dados enviados segue também a política da Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+    </ul>
+    <p><strong>Leitura da lista de material escolar por foto ou PDF.</strong> Quando você escolhe "Foto ou PDF" para montar uma lista de material escolar:</p>
+    <ul>
+      <li><strong>A câmera e a galeria só são usadas quando você toca nessa opção.</strong> O celular pede a sua permissão da câmera antes; para escolher fotos da galeria ou um PDF, o app recebe só o que você selecionar, sem acesso ao restante das suas fotos ou arquivos</li>
+      <li><strong>Enviamos à Anthropic</strong> (empresa do modelo Claude, nos Estados Unidos), por uma função do ShopNow, <strong>até 3 fotos reduzidas ou 1 PDF</strong> que você escolheu, para a IA transformar a lista em itens. O arquivo e a resposta passam pelo nosso servidor <strong>sem serem gravados</strong>: nem o arquivo, nem o texto lido ficam guardados. A exceção é o <strong>PDF acima de 5 MB</strong> (até 20 MB): ele fica <strong>guardado temporariamente</strong> no nosso servidor (Google Cloud), numa pasta só da sua conta, apenas durante a leitura, e é <strong>apagado logo depois</strong> (no máximo em 1 dia, se algo falhar). A foto ou o PDF fica só na memória e no cache do aparelho enquanto você revisa, e é apagado ao sair da tela</li>
+      <li><strong>O ShopNow nunca preenche o nome do aluno com o que é lido</strong>, e descarta da leitura nomes de pessoas (aluno, professor, coordenação, autor). Pedimos que a foto não mostre nome de aluno; se aparecer, ele não é guardado</li>
+      <li>Só os itens que você confirma na revisão entram na lista. O servidor guarda apenas <strong>contagens e o tipo do arquivo</strong> (por exemplo, "PDF, 3 páginas, 38 itens, 3 com dúvida") e os limites de uso por conta, nunca o conteúdo</li>
+      <li>O tratamento dos dados enviados segue também a política da Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+    </ul>
+    <p><strong>Leitura da lista de compras por foto ou PDF.</strong> Quando você escolhe "Tirar foto", "Escolher da galeria" ou "Escolher PDF" em "Importar lista", ao criar uma lista de mercado (recurso liberado aos poucos):</p>
+    <ul>
+      <li><strong>A câmera e a galeria só são usadas quando você toca nessas opções.</strong> O celular pede a sua permissão da câmera antes; para escolher fotos ou um PDF, o app recebe só o que você selecionar, sem acesso ao restante das suas fotos ou arquivos</li>
+      <li><strong>Enviamos à Anthropic</strong> (empresa do modelo Claude, nos Estados Unidos), por uma função do ShopNow, <strong>até 3 fotos reduzidas ou 1 PDF</strong> que você escolheu, para a IA transformar a lista em itens (nome, quantidade, unidade e marca ou detalhe). O arquivo e a resposta passam pelo nosso servidor <strong>sem serem gravados</strong>. A exceção é o <strong>PDF acima de 5 MB</strong> (até 20 MB): ele fica guardado temporariamente numa pasta só da sua conta, apenas durante a leitura, e é apagado logo depois (no máximo em 1 dia, se algo falhar). A foto ou o PDF fica só na memória e no cache do aparelho e é apagado ao terminar a leitura</li>
+      <li>Os itens lidos aparecem na revisão, e <strong>só entram na lista os que você confirma</strong>. O servidor guarda apenas <strong>contagens e o tipo do arquivo</strong> e os limites de uso por conta, nunca o conteúdo. Pedimos que a foto não mostre dados pessoais além da lista</li>
+      <li>O tratamento dos dados enviados segue também a política da Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+    </ul>
+    <p><strong>Importar lista de uma planilha.</strong> Quando você toca em "Escolher planilha" em "Importar lista", o app recebe só o arquivo <code>.xlsx</code> ou <code>.csv</code> que você selecionar e o lê <strong>no seu aparelho</strong>: nada da planilha é enviado ao ShopNow nem a serviço de IA. A cópia do arquivo é apagada do cache logo depois de lida, e só os itens que você confirma na revisão entram na lista. Os registros de uso trazem só o tipo ("planilha"), contagens e tempos, nunca o nome do arquivo nem o conteúdo.</p>
+    <p><strong>Importar lista por texto.</strong> Quando você cola ou escreve uma lista em "Importar lista" e toca em "Continuar":</p>
+    <ul>
+      <li>As linhas regulares (um item por linha) são lidas <strong>no seu aparelho</strong>, sem enviar nada. Só as linhas em frase livre (por exemplo, "2 kg de arroz e 3 leites") vão para a IA</li>
+      <li><strong>Enviamos à Anthropic</strong> (empresa do modelo Claude, nos Estados Unidos), por uma função do ShopNow, <strong>só o texto dessas linhas</strong>, até 4.000 caracteres, para a IA separar produto, quantidade e marca. Não enviamos seu nome, o nome da casa nem de outros membros</li>
+      <li>O texto <strong>não é gravado</strong> no nosso servidor. Guardamos por até 10 minutos apenas a resposta (os itens lidos), ligada a um código calculado do texto, para que um toque repetido não gaste duas leituras, e os limites de uso por conta</li>
+      <li>A IA só organiza o que você escreveu: o ShopNow descarta da resposta qualquer item que não esteja no seu texto, e só os itens que você confirma na revisão entram na lista</li>
+      <li>O tratamento dos dados enviados segue também a política da Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+    </ul>
+    <p><strong>Lista da Nutri por link (recurso liberado aos poucos).</strong> Quem monta listas de mercado para outras pessoas, como uma nutricionista, pode criar um link por pessoa em "Compartilhar por link":</p>
+    <ul>
+      <li>O link leva <strong>só os produtos, quantidades, unidades e observações</strong> da lista, o título e, se quem criou quiser, o nome de quem a montou. Não leva preço, o que foi comprado, os membros da casa nem a casa</li>
+      <li>Para organizar os links, quem cria dá a cada um um <strong>apelido</strong>. <strong>Orientamos a não usar o nome real nem dados de saúde.</strong> O apelido fica guardado no nosso servidor, é visto só por quem criou e pelos donos da casa, e <strong>nunca</strong> aparece na página do link, em eventos de uso nem em registros técnicos</li>
+      <li>Quem recebe o link o abre sem cadastro na página (sem cookie e sem pedir dado pessoal) ou no app. A página conta as aberturas por um código curto derivado do link, que não identifica quem abriu. Importar a lista no app cria uma <strong>cópia da pessoa</strong>, que ela edita como quiser</li>
+      <li>O recurso só aparece para quem liga, em Preferências, o <strong>Modo nutricionista</strong> (uma escolha sua, guardada no seu perfil)</li>
+      <li>Excluir um paciente desativa o link na hora e o move para "Apagados", de onde pode ser restaurado; o apelido continua guardado até você esvaziar os apagados. As listas já importadas ficam com quem importou. Os links valem por 12 meses e são apagados de vez quando você esvazia os apagados ou exclui a conta</li>
+    </ul>
+    <p><strong>Convidar alguém de fora da casa para uma lista.</strong> O dono de uma casa pode gerar um link de uma lista (por exemplo, a do churrasco) e mandar para quem não é da casa:</p>
+    <ul>
+      <li>Quem recebe precisa ter o app e uma conta. Ao entrar, guardamos que a pessoa participa daquela lista, com o <strong>nome do cadastro dela</strong> e o nome da casa, e avisamos os donos por notificação ("<em>nome</em> entrou na lista")</li>
+      <li>A pessoa vê e mexe <strong>só naquela lista</strong>: inclui itens, edita ou remove os que ela incluiu e marca o que comprou. Não vê as outras listas, o catálogo, os preços nem os membros da casa. Os donos e os membros da casa veem o nome dela</li>
+      <li>O dono pode remover a pessoa ou desativar o link a qualquer momento; a pessoa pode sair da lista. Os itens que ela incluiu ficam na lista</li>
+      <li>A participação é apagada quando a lista é apagada, quando a casa fica sem ninguém ou quando a pessoa exclui a conta</li>
+    </ul>
+    <p><strong>Dividir um pacote de material escolar com outras famílias.</strong> Quem vai comprar um pacote (por exemplo, de 10 folhas de cartolina) pode dividir com famílias de outras casas, por um link ou código:</p>
+    <ul>
+      <li>Guardamos o item, o tamanho do pacote, o número de famílias, o preço digitado e, se você quiser, <strong>a sua chave Pix</strong>. Quem entra vê o <strong>seu primeiro nome</strong>, o item, a parte dele, o valor e a chave Pix; quem compra vê o <strong>primeiro nome</strong> de quem entrou e marca quem já pagou. Ninguém vê aluno, escola, casa nem as listas dos outros</li>
+      <li><strong>O app não movimenta dinheiro.</strong> O valor é só uma conta para vocês combinarem; o pagamento, se houver, é feito por vocês fora do ShopNow</li>
+      <li>Quem entrou pode sair antes de pagar, e quem compra pode tirar alguém ou encerrar a divisão. Ao excluir a conta, apagamos as divisões que você criou e a sua parte nas outras</li>
+    </ul>
+    <p><strong>Leitura da nota fiscal no modo "Estou no mercado".</strong> Quando você toca em "Ler nota" para marcar os itens comprados a partir da nota ou do cupom fiscal, de um recibo de compra ou do comprovante de um pedido feito em app ou site:</p>
+    <ul>
+      <li><strong>A câmera e a galeria só são usadas quando você toca em "Tirar foto" ou "Galeria".</strong> O celular pede a permissão da câmera antes; da galeria, o app recebe só as fotos que você selecionar</li>
+      <li><strong>Enviamos à Anthropic</strong> (empresa do modelo Claude, nos Estados Unidos), por uma função do ShopNow, <strong>até 8 fotos reduzidas</strong> do comprovante (cada foto é lida separadamente) e os itens da lista (nome, quantidade, unidade e marca ou detalhe), para a IA ler as linhas de produto e sugerir a qual item da lista cada uma corresponde. <strong>A foto não é guardada</strong>: passa pelo nosso servidor sem ser gravada e é apagada do aparelho logo depois da leitura</li>
+      <li><strong>Não lemos nem guardamos</strong> CPF ou CNPJ do consumidor, nome de pessoa, forma de pagamento, dados de cartão, programa de fidelidade, operador ou atendente, nem o endereço de entrega ou o nome de quem recebe um pedido. Taxa de entrega e gorjeta também não são lidas. A IA é instruída a não extrair esses campos, e o nosso servidor ainda descarta qualquer linha que os contenha antes de responder ao app</li>
+      <li><strong>Nada é gravado antes de você confirmar.</strong> Você confere e pode corrigir cada linha (nome, quantidade, unidade, preço e item da lista) e escolhe o que entra. Enquanto confere, a leitura fica guardada <strong>só no seu aparelho</strong>, por até 24 horas, para não se perder se o app fechar ou faltar sinal</li>
+      <li><strong>Ao confirmar</strong>, os itens são marcados como comprados como se você os marcasse à mão, o preço pago de cada item vai para os preços da casa (os mesmos da tela "Ver preços", que expiram em cerca de 30 dias) e os itens de fora da lista que você escolheu entram na lista. Para a mesma nota não ser aplicada duas vezes, a casa guarda um <strong>registro da nota</strong>: um código calculado a partir da chave de acesso da nota (não a chave em si), o nome do mercado, o total, quantas linhas foram lidas, marcadas, com preço e novas, quem confirmou e quando. Esse registro é visto pelos membros da casa e <strong>não</strong> guarda as linhas, os nomes dos produtos nem os preços</li>
+      <li>Os preços lidos da nota <strong>não vão para os preços compartilhados</strong> entre casas. O servidor guarda só contagens de uso (quantas linhas, quantas marcadas, se a soma bateu) e os limites de uso por conta, nunca o conteúdo da nota</li>
+      <li>O tratamento dos dados enviados segue também a política da Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+    </ul>
+    <p><strong>Foto da etiqueta e do produto no modo "Estou no mercado".</strong> Quando você toca em "Fotografar tag de preço" ou em "Galeria" na folha de preço de um item:</p>
+    <ul>
+      <li><strong>A câmera e a galeria só são usadas quando você toca no botão.</strong> O celular pede a permissão da câmera antes; da galeria, o app recebe só a foto que você selecionar, sem acesso ao restante das suas fotos, e nunca apaga a foto original. Primeiro vai a foto da <strong>tag de preço</strong>; depois, se você quiser, a foto do <strong>produto</strong> ("Pular" dispensa). Cada uma pode ser tirada na hora ou escolhida na galeria</li>
+      <li><strong>Enviamos à Anthropic</strong> (empresa do modelo Claude, nos Estados Unidos), por uma função do ShopNow, as fotos reduzidas e o nome do item da lista, para a IA ler o nome do produto, o preço e o tipo do preço (promoção, preço de clube etc.) e dizer se a foto do produto mostra <strong>só o produto</strong>. Nada é gravado nessa leitura: você confere e corrige os campos antes de salvar</li>
+      <li><strong>A foto da etiqueta não é guardada</strong>: passa pelo nosso servidor sem ser gravada e é apagada do aparelho logo depois da leitura</li>
+      <li><strong>A foto do produto</strong>, quando você salva o preço, fica guardada na sua casa (no armazenamento do ShopNow), visível só para os membros dela junto do preço, e é apagada em até <strong>31 dias</strong>, ou antes, quando a casa fica sem ninguém. Se ela foi <strong>tirada pela câmera do app</strong> e a IA disse que mostra só o produto (sem pessoa, rosto, placa de carro ou tela), uma <strong>cópia vai ao repositório de fotos de produtos</strong> (ver "Fotos de produtos"), sem a casa, o seu nome ou qualquer dado seu, e passa a poder aparecer para outros usuários; a foto publicada pelo site do mercado tem preferência sobre ela. <strong>A foto do produto escolhida na galeria fica só na sua casa</strong> e não vai ao repositório. O preço salvo segue o item abaixo, venha a foto de onde vier</li>
+      <li><strong>O preço salvo</strong> vai para os preços da casa e, como os preços que o app vê nos sites, para os <strong>preços compartilhados de forma anônima</strong> (ver abaixo), marcado como preço de loja física, separado do preço dos sites. Vai só o nome do produto, o mercado, o preço e os três primeiros dígitos do CEP ativo da casa; o preço de um mercado de nome digitado não vai</li>
+      <li>O servidor guarda só contagens de uso (se deu para ler, quantas fotos, quanto tempo levou) e os limites de uso por conta, nunca o texto lido. O tratamento dos dados enviados segue também a política da Anthropic: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+    </ul>
+    <p><strong>Página de download (shopnowapp.com.br/baixar), links de mensagem (shopnowapp.com.br/insta e shopnowapp.com.br/abrir) e páginas da lista de material escolar (shopnowapp.com.br/lista e shopnowapp.com.br/escola).</strong> Essas páginas contam visitas e toques nos botões (App Store, Google Play, abrir o app ou o nosso Instagram) de forma agregada, por canal de origem do link e por loja, para sabermos de onde vem quem baixa o app. A contagem registra também o código da campanha ou da peça que vem no endereço (nas páginas da lista de material escolar, só códigos de uma lista que mantemos, como o de uma escola, de um grupo ou de um divulgador) e, na página /lista, um código curto derivado do link da lista, que serve para contar os acessos a um mesmo link sem guardar o link; nenhum dos dois identifica quem visitou a página. O <strong>link de indicação</strong> que você gera na aba Conta ("Indicar o ShopNow") leva um código que identifica <strong>quem indicou</strong> (você), não quem visita: ele serve para contar as visitas, os toques nas lojas e o toque em "Já instalei: abrir o ShopNow" que vieram do seu link e não aparece para ninguém. Fora da campanha "Sua indicação vale prêmios!" ele não é usado para recompensa; durante ela, só conta para quem aceitou participar (veja "Campanha 'Sua indicação vale prêmios!'"). No Android, se quem recebeu o seu link instalar o app por ele e criar uma conta, o código fica guardado na conta nova (veja "Link de onde você baixou o app"), e só o nosso servidor consegue ligar as duas contas. O código fica ligado à sua conta até você excluí-la, quando é apagado. A contagem não usa cookie nem guarda nada no seu navegador, e o que registramos não identifica você: não guardamos nome, e-mail, endereço IP, modelo do aparelho nem identificador de aparelho ou de pessoa.</p>
+    <p><strong>Busca de presentes nas lojas.</strong> Para mostrar opções e preços de um presente, o app abre as páginas das lojas que você escolheu na busca — Mercado Livre, Carrefour, Amazon, Magazine Luiza e Shopee — dentro dele, sem mostrá-las, e lê os produtos da página (nome, preço, link, foto e vendedor, como a loja publica). Às lojas vão o termo da busca e o teto do orçamento, como numa busca que você mesmo faria no site; <strong>o nome da pessoa presenteada não vai</strong>. Você escolhe em quais lojas buscar, e pode desligar qualquer uma (pelo menos uma fica ligada). Quando o chip da <strong>Amazon</strong> diz que ela abre fora do ShopNow, o app também abre a página de busca dela <strong>dentro dele, sem nunca mostrá-la</strong>, só quando você pede a busca, e lê os produtos (nome, preço, link e foto, como a loja publica). Se a Amazon pedir verificação, login ou CEP, ou não responder, o app não tenta resolver nem contornar: mostra só o botão para você abrir a busca fora do ShopNow e não lê a página dela de novo até você sair da lista. Tocar num produto dela, ou em "Abrir na Amazon" ou "Ver mais na Amazon", entrega o endereço ao celular, que abre o app da Amazon ou o navegador; dali em diante vale a política da Amazon. A página que o app lê dentro dele nunca leva identificação de associado do ShopNow; o endereço que você toca para abrir a Amazon fora dele pode levar, quando ela está ligada. Do produto dela que você escolhe ficam guardados no presente o nome, o link, a foto, o preço lido e a data da leitura; não há nova consulta automática desse preço, e produtos e preços lidos da Amazon não são enviados à inteligência artificial dos presentes ("Refinar" e a conversa).</p>
+    <ul>
+      <li><strong>Se a loja pedir login ou verificação, quem resolve é você</strong>, na tela da própria loja, aberta no app. O app não preenche nada e não lê o que você digita. A Shopee, por exemplo, costuma pedir que você entre na sua conta dela nas primeiras buscas. Nessa verificação, o Mercado Livre pode pedir a câmera para o reconhecimento facial, nas mesmas condições descritas acima para o agente</li>
+      <li><strong>Conferência de conexão:</strong> quando uma loja não responde, o app consulta a página inicial do Carrefour e do Mercado Livre, sem cookies e sem nenhum dado seu, só para saber se o aparelho está sem internet e mostrar o aviso certo</li>
+      <li>Só o produto que você escolhe para um presente fica guardado na lista; as outras opções ficam só na tela</li>
+      <li><strong>Colar o link de um produto:</strong> quando você cola o link de um produto de uma dessas lojas, o app abre a página dele do mesmo jeito (sem mostrá-la) para ler o nome, a foto, a marca, o código de barras, quando a loja publica, e o preço, e busca parecidos nas outras lojas com o nome do produto. O app só lê o link que você colou no campo, quando você toca em "Colar" ou "Ler produto": ele não lê a área de transferência sozinho. Se for um <strong>link curto</strong> (como amzn.to ou meli.la), ele passa pelo nosso servidor <strong>só para descobrir o endereço da página</strong> do produto, sem cookies e sem nenhum dado seu; o link não fica guardado</li>
+      <li><strong>Link de afiliado:</strong> quando ativado para a loja, a busca de presentes passa uma vez pelo link de afiliado dela antes de começar (a Amazon aberta fora do ShopNow não passa por ele na busca), e o "Comprar aqui no ShopNow" abre o produto nessa mesma visita. No "Fechar tudo" (quando disponível para a loja), o app passa pelo mesmo link e, com um toque seu, coloca os presentes escolhidos no carrinho da <strong>sua conta</strong> na loja e para antes do pagamento: <strong>quem paga é você</strong>, no site da loja. Isso informa à loja que a visita veio do ShopNow, com um cookie que a própria loja grava no aparelho, e pode gerar comissão. <strong>Nenhum dado seu vai nesse link</strong>, e o preço é o que a própria loja mostra</li>
+      <li><strong>Comprar no site ou app da loja:</strong> no "Comprar" de um presente você escolhe entre comprar aqui no app ou abrir o produto no site ou app da loja. Na segunda forma (e no "Abrir no app" do menu do presente), o app entrega o link do produto ao celular, que abre o app da loja ou o navegador; dali em diante vale a política da loja. Na <strong>Amazon</strong>, esse link pode levar uma identificação de associado do ShopNow, quando ela está ligada; ela informa à Amazon que a visita veio do ShopNow. Nenhum dado seu vai no link. O mesmo pode acontecer quando você abre fora do ShopNow um produto ou uma busca da Amazon pela lista de material escolar ou pela busca de presentes. Quando você volta ao ShopNow, o app só pergunta se você comprou</li>
+      <li>A compra e o pagamento acontecem no site ou no app da loja, com você. O ShopNow não vê nem guarda os seus dados de pagamento</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Com quem compartilhamos</h2>
+    <p>Não vendemos seus dados pessoais. Usamos os seguintes serviços para operar o aplicativo:</p>
+    <table class="partners">
+      <thead>
+        <tr>
+          <th>Serviço</th>
+          <th>Finalidade</th>
+          <th>Política</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Google Firebase</strong></td>
+          <td>Conta, banco de dados e servidor (banco e funções em São Paulo); guarda também os dados de uso pseudonimizados</td>
+          <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com</a></td>
+        </tr>
+        <tr>
+          <td><strong>Firebase Crashlytics</strong> (Google)</td>
+          <td>Recebe e organiza os relatórios de falha do app, sem identificar você; atua como operador, só por nossa conta</td>
+          <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td>
+        </tr>
+        <tr>
+          <td><strong>Expo</strong></td>
+          <td>Geração do token e entrega das notificações</td>
+          <td><a href="https://expo.dev/privacy" target="_blank" rel="noopener">expo.dev/privacy</a></td>
+        </tr>
+        <tr>
+          <td><strong>Anthropic</strong></td>
+          <td>Decisão do próximo passo do agente de compras, ajuda da IA na lista de presentes (ver seção 4), leitura da foto ou do PDF da lista de material e da foto da nota fiscal que você mesmo manda ler no app (ver seção 4) e leitura das listas de material enviadas pelas escolas, só depois de aprovadas por uma pessoa da equipe</td>
+          <td><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></td>
+        </tr>
+        <tr>
+          <td><strong>Apple</strong></td>
+          <td>Entrega de notificações (iOS), login com Apple e atestação de autenticidade do aplicativo (App Attest ou DeviceCheck)</td>
+          <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td>
+        </tr>
+        <tr>
+          <td><strong>Google</strong></td>
+          <td>Entrega de notificações (Android), login com Google e atestação de autenticidade do aplicativo (Play Integrity)</td>
+          <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com</a></td>
+        </tr>
+        <tr>
+          <td><strong>Amazon (Alexa)</strong></td>
+          <td>Só se você vincular a skill do ShopNow: a Amazon trata a sua voz e nos manda o pedido transcrito; nós devolvemos a frase de confirmação (o item e o título da lista)</td>
+          <td><a href="https://www.amazon.com.br/gp/help/customer/display.html?nodeId=GVP69FUJ48X9DK8V" target="_blank" rel="noopener">Alexa e sua privacidade (Amazon)</a></td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI (ChatGPT), Google (Gemini), Meta (Muse) e xAI (Grok)</strong></td>
+          <td>Só o assistente que você conectar: recebe as listas de mercado abertas da casa escolhida (título, itens, quantidade, unidade e se já foi comprado) quando você pede, e nos manda os itens para adicionar</td>
+          <td>A política de privacidade do assistente que você conectou</td>
+        </tr>
+        <tr>
+          <td><strong>Meta (WhatsApp)</strong></td>
+          <td>Só se você vincular o seu número ao assistente do ShopNow no WhatsApp: a Meta entrega as suas mensagens de texto e as nossas respostas</td>
+          <td><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">Política de Privacidade do WhatsApp</a></td>
+        </tr>
+        <tr>
+          <td><strong>Zoho</strong></td>
+          <td>Caixa do e-mail de contato (contato@shopnowapp.com.br): recebe e guarda as mensagens que você nos envia e envia os avisos às escolas que mandam a lista de material</td>
+          <td><a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener">zoho.com/privacy</a></td>
+        </tr>
+        <tr>
+          <td><strong>Resend</strong></td>
+          <td>Envio dos e-mails da sua conta (confirmação do cadastro e senha nova, com o link para isso) e dos e-mails de novidades e campanhas (recebe o seu endereço de e-mail e o texto da mensagem, só para entregá-la) e o registro de entrega, devolução e reclamação de cada envio; atua como operador, só por nossa conta</td>
+          <td><a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">resend.com/legal/privacy-policy</a></td>
+        </tr>
+        <tr>
+          <td><strong>Cloudflare</strong></td>
+          <td>Verificação contra robôs (Turnstile) na página de envio das escolas: roda no navegador de quem envia, e a Cloudflare recebe os dados técnicos dessa visita para decidir se é uma pessoa</td>
+          <td><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a></td>
+        </tr>
+        <tr>
+          <td><strong>Sites dos mercados</strong></td>
+          <td>Carrefour, Shopper, Mercado Livre, Pão de Açúcar, Sonda, Atacadão e Spani — você navega e compra neles, dentro do app; na lista de presentes, o app busca produtos e preços no Mercado Livre, no Carrefour, na Amazon, no Magazine Luiza e na Shopee, e pode abrir o produto no site ou app da loja (ver seção 4)</td>
+          <td>Conforme cada empresa</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Há <strong>transferência internacional</strong> de dados para os serviços acima que tratam dados nos Estados Unidos, com base na execução do contrato com você (art. 33, IX, da LGPD). Também podemos compartilhar dados para cumprir obrigação legal ou ordem de autoridade competente.</p>
+    <p><strong>Outros membros da sua casa veem</strong> o seu nome e o que você escreve nas listas e no catálogo e nas listas de recorrência daquela casa. As notificações enviadas a eles podem conter esse texto.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Armazenamento e retenção</h2>
+    <ul>
+      <li>Os dados ficam no Firebase, com banco em <strong>São Paulo</strong></li>
+      <li>As mensagens enviadas ao e-mail de contato ficam na caixa do Zoho, nos <strong>Estados Unidos</strong>, pelo tempo necessário para responder e registrar o atendimento</li>
+      <li>Listas, catálogo e listas de recorrência ficam guardados enquanto a casa existir — não há expurgo automático nesta versão</li>
+      <li><strong>Listas de compra apagadas</strong>: o dono da casa pode apagar uma lista de compra concluída. Ela deixa de aparecer para todos da casa, mas <strong>continua guardada</strong> e só o dono a vê, em Conta › Listas apagadas, de onde pode restaurá-la. Para que uma lista apagada seja removida de vez, peça por e-mail</li>
+      <li>Listas de presentes ficam guardadas até serem apagadas por quem as criou ou, se essa pessoa sair da casa, por um dono da casa. Ao excluir a conta, as suas listas de presentes <strong>privadas</strong> são apagadas, com as pessoas e os presentes; as listas "todos da casa" e "somente donos" continuam na casa, como as listas de compra. Não guardamos histórico de preço: cada consulta substitui a anterior</li>
+      <li>As cópias diárias dos presentes comprados e dos itens das listas escolares (ver seção 2) mostram só o que existe no app: são substituídas por inteiro a cada dia. O que continua guardado na casa depois de uma exclusão de conta continua na cópia, ligado à casa e não à sua conta</li>
+      <li>Listas de material escolar ficam guardadas até serem apagadas por quem as criou ou, se essa pessoa sair da casa, por um dono da casa. Ao excluir a conta, as suas listas escolares <strong>privadas</strong> são apagadas, com os itens; as outras continuam na casa, e os itens reservados no seu nome (por você ou por alguém da casa que os passou para você) voltam a ficar livres</li>
+      <li>Os links de compartilhamento de listas escolares que você criou são apagados (e deixam de funcionar) quando você os revoga, no prazo (31 de março do ano seguinte ao da criação) ou quando você exclui a conta. As listas que outras famílias já criaram a partir do link continuam com elas, como cópias independentes, que não guardam quem as enviou</li>
+      <li><strong>Envios das escolas</strong>: o e-mail de quem enviou e os arquivos são apagados em <strong>30 dias</strong> se o e-mail não for confirmado e o envio não for decidido; nos outros casos, <strong>180 dias</strong> depois da confirmação ou da decisão (publicar ou recusar). A qualquer momento, quem enviou pode pedir a exclusão por e-mail. A lista publicada (só escola, série, ano e itens) fica no ar até a escola pedir para tirar. O código que limita envios repetidos é apagado em até 2 dias</li>
+      <li>A memória dos presentes guarda as suas últimas 50 escolhas por casa (as mais antigas saem) e fica até você apagá-la (Conta › Preferências) ou excluir a conta</li>
+      <li>Os produtos dos seus pedidos nas lojas (até 300 compras por casa) ficam até você apagá-los (Conta › Melhore a IA com seus pedidos) ou excluir a conta. A cada nova leitura, saem os de mais de 6 meses</li>
+      <li>A sua resposta aos lembretes de presentes e da lista escolar fica na sua conta até você mudá-la ou excluir a conta</li>
+      <li>A sua escolha de novidades e campanhas (notificação e e-mail) e o histórico dessas escolhas ficam na sua conta até você excluí-la. O registro de quais campanhas você recebeu fica por até <strong>14 dias</strong>, só para respeitar o limite de frequência</li>
+      <li>Se você sair da lista de e-mails, guardamos um <strong>código derivado do seu endereço</strong> (não o endereço em si, e que não permite voltar a ele) numa lista de quem não recebe mais e-mail. Esse código fica <strong>mesmo depois da exclusão da conta</strong>, para que uma nova conta com o mesmo e-mail não volte a receber campanhas sem você pedir</li>
+      <li>O token de notificação deste aparelho é removido quando você sai da conta</li>
+      <li>O <strong>vínculo com a Alexa</strong> fica até você desvincular a skill no app da Alexa (os códigos de acesso deixam de valer em até 180 dias e são apagados sozinhos), sair da casa escolhida ou excluir a conta. Os códigos de acesso da skill valem 1 hora (renovados pela Amazon) e são apagados automaticamente depois de vencer. O código que limita tentativas de senha na página do vínculo vence em 2 dias e é apagado automaticamente depois disso</li>
+      <li>O <strong>vínculo com um assistente de IA</strong> vale até você sair da casa escolhida, excluir a conta ou ficar 180 dias sem usar. Desconectar no próprio assistente faz ele parar de usar o acesso. Os códigos de acesso valem 1 hora, são renovados pelo assistente e apagados automaticamente depois de vencer</li>
+      <li>O <strong>vínculo com o WhatsApp</strong> fica até você mandar "sair", desvincular no app ou excluir a conta; o código de vínculo vale 10 minutos e o pedido de vínculo, 24 horas. Só guardamos uma marca de cada mensagem recebida (sem o texto) por 30 dias, para não processar a mesma duas vezes</li>
+      <li>Os <strong>preços compartilhados de forma anônima</strong> ficam na base de preços por até <strong>90 dias</strong> sem atualização e, na base de análise, por até <strong>13 meses</strong> (400 dias). O registro pseudônimo de cada amostra é apagado em <strong>30 dias</strong>, ou antes, se você excluir a conta</li>
+      <li>Os <strong>preços que o agente viu para a sua casa</strong> são substituídos a cada nova busca do mesmo item no mesmo mercado e apagados automaticamente <strong>30 dias</strong> depois da última vez que foram vistos; saem também quando a casa é apagada</li>
+      <li>Os <strong>dados de uso</strong> pseudonimizados ficam guardados por até <strong>13 meses</strong> (400 dias) e depois são apagados automaticamente. Se você excluir a conta antes disso, eles são apagados em até <strong>24 horas</strong> (ver seção 7)</li>
+      <li>Os <strong>relatórios de falha</strong> ficam no Crashlytics por <strong>90 dias</strong>, o prazo do próprio serviço</li>
+      <li>Ao excluir a conta, apagamos o seu cadastro, os seus vínculos com as casas e o seu acesso em até <strong>30 dias</strong>, incluindo as cópias de segurança, salvo onde a retenção for exigida por lei</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Seus direitos (LGPD)</h2>
+    <p>Como titular de dados pessoais, você tem os seguintes direitos:</p>
+    <div class="rights">
+      <div class="right-item"><strong>Acesso</strong><span>Ver os dados que temos sobre você</span></div>
+      <div class="right-item"><strong>Correção</strong><span>Corrigir dados incompletos ou incorretos</span></div>
+      <div class="right-item"><strong>Exclusão</strong><span>Solicitar a remoção dos seus dados</span></div>
+      <div class="right-item"><strong>Portabilidade</strong><span>Receber seus dados em formato legível</span></div>
+      <div class="right-item"><strong>Oposição</strong><span>Opor-se a determinados tratamentos</span></div>
+      <div class="right-item"><strong>Informação</strong><span>Saber com quem compartilhamos seus dados</span></div>
+    </div>
+    <p>Para exercer qualquer deles, escreva para o e-mail da seção 11; respondemos em até 15 dias.</p>
+    <p class="sub">Excluir a conta pelo aplicativo</p>
+    <p>Na aba Conta, toque em "Excluir conta". Você confirma com a sua senha, ou com o Google ou a Apple, conforme o jeito que entrou. Isso apaga a sua conta de acesso, o seu cadastro e os seus vínculos com as casas.</p>
+    <p>Duas coisas que essa exclusão <strong>não</strong> faz, de propósito:</p>
+    <ul>
+      <li><strong>Não apaga o conteúdo compartilhado</strong> (listas, itens e catálogo das casas), que continua como histórico para os outros membros. Esses registros guardam o identificador de quem criou cada item, não o seu nome</li>
+      <li><strong>Não deixa uma casa sem dono.</strong> Se você for o único dono de uma casa que ainda tem membros, transfira ou remova esses membros antes; o aplicativo avisa</li>
+    </ul>
+    <p>Se quiser também o apagamento do conteúdo compartilhado, peça por e-mail: é preciso combinar com os outros membros da casa.</p>
+    <p>A exclusão da conta apaga também os registros pseudônimos das <strong>amostras de preço</strong> ligados a você. O <strong>preço anônimo</strong> já incorporado à base de preços (produto, mercado, preço e data) permanece, porque não há como ligá-lo a você: ele não contém a sua conta, a sua casa nem nenhum dado pessoal.</p>
+    <p>A exclusão da conta apaga também a sua escolha de novidades e campanhas e o histórico dessas escolhas. Se você tinha saído da lista de e-mails, o código derivado do seu endereço continua na lista de quem não recebe mais e-mail (seção 6).</p>
+    <p>A exclusão da conta apaga também os <strong>dados de uso</strong> ligados ao seu identificador pseudônimo, em até <strong>24 horas</strong>. A limpeza roda algumas horas depois da exclusão, de propósito, para alcançar também os últimos registros que o aparelho ainda tenha enviado. As cópias desses registros que ficam nos registros de funcionamento (logs) do servidor são apagadas automaticamente em até 30 dias. Os relatórios de falha não identificam você e expiram em 90 dias.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">8</span> Segurança</h2>
+    <p>Adotamos medidas técnicas para proteger seus dados, incluindo:</p>
+    <ul>
+      <li>Transmissão por HTTPS/TLS em todos os pontos</li>
+      <li>Autenticação pelo Firebase Authentication; senhas não são guardadas por nós</li>
+      <li>Regras de acesso no banco, testadas automaticamente, que limitam cada pessoa aos dados das casas de que participa</li>
+      <li>Limites de uso por conta nas funções que falam com a Anthropic</li>
+    </ul>
+    <p>Nenhum sistema é totalmente imune. Em caso de incidente com risco relevante, comunicaremos você e a autoridade competente (ANPD), como manda a LGPD.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">9</span> Menores de idade</h2>
+    <p>O ShopNow não é destinado a menores de 13 anos, e não coletamos dados dessa faixa conscientemente. Adolescentes entre 13 e 18 anos devem usar o aplicativo com o consentimento de um responsável. Se soubermos de um cadastro fora disso, apagamos. Se você acreditar que coletamos dados de uma criança, entre em contato.</p>
+    <p>As <strong>listas de material escolar</strong> só guardam do aluno o <strong>nome, e apenas se você o digitar</strong> (por exemplo, o primeiro nome ou um apelido, para distinguir duas listas da mesma série). Não pedimos idade, turno nem documento, e nunca preenchemos o nome a partir de fotos, PDFs ou prints. Você pode editar ou apagar o nome a qualquer momento, e ele some quando a lista é excluída. As listas enviadas pelas escolas passam pela conferência de uma pessoa da equipe antes de serem lidas e publicadas; arquivo com nome de aluno não é publicado assim.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">10</span> Alterações nesta política</h2>
+    <p>Podemos atualizar esta política periodicamente. A versão em vigor é sempre a publicada neste endereço, e as alterações passam a valer na data de "última atualização" indicada no topo, revisada a cada mudança. Quando houver alterações relevantes, avisaremos nas notas da versão do aplicativo nas lojas e, quando possível, também por e-mail ou dentro do aplicativo.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">11</span> Contato</h2>
+    <p>Para dúvidas, solicitações ou exercício dos seus direitos previstos na LGPD:</p>
+    <div class="contact-block">
+      <p><strong>Felipe Augusto Moreira da Silva</strong></p>
+      <p>E-mail: <a href="mailto:contato@shopnowapp.com.br">contato@shopnowapp.com.br</a></p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

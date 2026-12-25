@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termos de Uso — ShopNow</title>
+<meta name="description" content="As regras de uso do ShopNow.">
+<link rel="canonical" href="https://shopnowapp.com.br/termos/">
+<link rel="icon" type="image/png" href="/icon.png">
+
+<style>
+  :root {
+    --bg: #F7F7FC;
+    --surface: #FFFFFF;
+    --border: #E3E3EE;
+    --text: #16152A;
+    --text-2: #64648A;
+    --accent: #4F46E5;
+    --accent-dim: #EEEEFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D0D1A;
+      --surface: #16162A;
+      --border: #28284A;
+      --text: #E6E6F6;
+      --text-2: #8080A8;
+      --accent: #6366F1;
+      --accent-dim: #1A1A3A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D0D1A;
+    --surface: #16162A;
+    --border: #28284A;
+    --text: #E6E6F6;
+    --text-2: #8080A8;
+    --accent: #6366F1;
+    --accent-dim: #1A1A3A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .app-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .doc-header h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .doc-meta {
+    font-size: 0.85rem;
+    color: var(--text-2);
+    margin-top: 0.4rem;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 2.25rem;
+  }
+  .section h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .section h2 .num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .section p {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Lists */
+  ul, ol {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0 0.75rem;
+  }
+  li {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    line-height: 1.65;
+  }
+  li strong { color: var(--text); font-weight: 600; }
+
+  /* Sub-heading inside section */
+  .sub {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin: 1rem 0 0.4rem;
+  }
+
+  /* Third-party table */
+  .partners {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin: 0.5rem 0;
+    overflow-x: auto;
+    display: block;
+  }
+  .partners th {
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .partners td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .partners tr:last-child td { border-bottom: none; }
+  .partners a { color: var(--accent); text-decoration: none; }
+  .partners a:hover { text-decoration: underline; }
+
+  /* Rights grid */
+  .rights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+  .right-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+  }
+  .right-item strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .right-item span {
+    font-size: 0.82rem;
+    color: var(--text-2);
+  }
+
+  /* Contact block */
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    margin-top: 0.5rem;
+  }
+  .contact-block p {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+  .contact-block a { color: var(--accent); text-decoration: none; }
+  .contact-block a:hover { text-decoration: underline; }
+
+  /* Divider */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="doc-header">
+    <div class="app-name">ShopNow</div>
+    <h1>Termos de Uso</h1>
+    <p class="doc-meta">Última atualização: 25 de dezembro de 2026</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Quem somos</h2>
+    <p>O ShopNow é um aplicativo de listas de compra domésticas desenvolvido por <strong>Felipe Augusto Moreira da Silva</strong>. Ao criar uma conta ou usar o ShopNow, você concorda com estes termos e com a <a href="/privacidade/">Política de Privacidade</a>.</p>
+    <p>Contato: <a href="mailto:contato@shopnowapp.com.br">contato@shopnowapp.com.br</a></p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Sua conta</h2>
+    <ul>
+      <li>Você precisa ter 13 anos ou mais. Entre 13 e 18 anos, use com o consentimento de um responsável</li>
+      <li>Informe dados verdadeiros e não compartilhe a sua senha. Avise se achar que alguém entrou na sua conta</li>
+      <li>Você pode excluir a conta quando quiser, na aba Conta do aplicativo ou em <a href="https://felipeaugustomsilva-stack.github.io/smartshop-privacy/excluir-conta/">Excluir conta</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Casas e listas</h2>
+    <ul>
+      <li>As listas são da casa: os membros aprovados veem os itens uns dos outros, conforme o papel de cada um</li>
+      <li>Os donos aprovam e removem membros. Só entregue o código de convite a quem você quer na casa</li>
+      <li>O que você escreve continua seu. Você nos autoriza a guardar e mostrar esse conteúdo para fazer o serviço funcionar</li>
+      <li>Ao excluir a conta, o conteúdo compartilhado continua na casa, como explica a Política de Privacidade</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Preços e lojas</h2>
+    <ul>
+      <li>Os preços vêm das lojas e podem mudar ou ter erro. Vale o preço mostrado pela loja na hora da compra</li>
+      <li>A compra, o pagamento, a entrega, a troca e a garantia são com a loja. O ShopNow não vende produtos nem recebe o pagamento</li>
+      <li>Alguns links são de afiliado: o ShopNow pode receber comissão da loja</li>
+      <li>O uso do site de cada loja segue também as regras dela</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Inteligência artificial e assistentes</h2>
+    <ul>
+      <li>Recursos com inteligência artificial podem errar. Confira os itens, as quantidades e os produtos antes de comprar</li>
+      <li>Você pode conectar o ShopNow a serviços como a Alexa e o ChatGPT. O que cada um vê e faz está na Política de Privacidade, e o uso deles segue também os termos da empresa responsável</li>
+      <li>Itens adicionados por um serviço conectado contam como adicionados por você</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> O que não é permitido</h2>
+    <ul>
+      <li>Usar o ShopNow para algo ilegal ou para prejudicar outra pessoa</li>
+      <li>Tentar acessar contas, casas ou dados de outros</li>
+      <li>Sobrecarregar, burlar limites ou atacar o serviço</li>
+      <li>Copiar dados em massa por meios automáticos sem autorização</li>
+    </ul>
+    <p>Podemos suspender uma conta que descumpra estas regras. Quando possível, avisamos antes.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Disponibilidade</h2>
+    <p>O ShopNow é gratuito. Trabalhamos para mantê-lo no ar, mas pode haver falhas, pausas e mudanças em recursos. Nada nestes termos tira os direitos que a lei garante a você como consumidor.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">8</span> Mudanças e lei aplicável</h2>
+    <p>Podemos atualizar estes termos. A versão em vigor é a publicada neste endereço, com a data no topo. Mudança importante é avisada no aplicativo ou nas notas da versão.</p>
+    <p>Valem as leis do Brasil. Você pode recorrer ao foro da sua cidade.</p>
+  </div>
+
+</div>
+</body>
+</html>
