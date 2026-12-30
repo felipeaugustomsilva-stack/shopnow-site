@@ -146,11 +146,17 @@ var ShopNowBaixar = (function () {
     return /^[a-z0-9-]{1,40}$/.test(u) ? u : '';
   }
 
-  // Apple: so o ct com o canal. Android: referrer com source, medium, campaign e, se houver, content.
+  // u de quem divulga (inf-NN, tst-NN, indica-...) que vira o ct da Apple, para o App Store Connect separar os downloads.
+  // Limite da Apple: 30 caracteres; acima disso fica o canal (nunca corta). Os demais u seguem somados no canal.
+  function ctProprio(u) {
+    return typeof u === 'string' && u.length <= 30 && /^((inf|tst)-[0-9]{2}|indica-[a-z0-9-]+)$/.test(u);
+  }
+
+  // Apple: so o ct (o u de quem divulga ou o canal). Android: referrer com source, medium, campaign e, se houver, content.
   function links(c, k, u) {
     var d = CANAIS[c];
     return {
-      ios: 'https://apps.apple.com/app/apple-store/id6802871488?pt=129324162&ct=' + d.ct + '&mt=8',
+      ios: 'https://apps.apple.com/app/apple-store/id6802871488?pt=129324162&ct=' + (ctProprio(u) ? u : d.ct) + '&mt=8',
       android: 'https://play.google.com/store/apps/details?id=com.felipeamsilva.meuappcompras&referrer=' +
         'utm_source%3D' + d.src + '%26utm_medium%3D' + d.med + '%26utm_campaign%3D' + (CAMPANHAS.indexOf(k) >= 0 ? k : 'perfil') +
         (u ? '%26utm_content%3D' + u : '')
