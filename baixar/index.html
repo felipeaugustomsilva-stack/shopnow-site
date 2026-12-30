@@ -21,6 +21,7 @@
     --accent-hover: #3F1AAB;
     --on-accent: #FFFFFF;
     --accent-dim: #EEE8FD;
+    --selo: var(--accent);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -32,6 +33,7 @@
       --accent: #6366F1;
       --accent-hover: #7577F5;
       --accent-dim: #1A1A3A;
+      --selo: #B9BAFF;
     }
   }
 
@@ -60,6 +62,14 @@
     letter-spacing: -0.035em; line-height: 1.1; font-weight: 800;
   }
   .lead { margin-top: 0.75rem; font-size: 1.05rem; color: var(--text-2); }
+
+  /* Chamada do prêmio: entra por script até 12/01/2027, 17h (CHAMADA-INICIO). */
+  .selo {
+    display: inline-block; margin-bottom: 0.75rem; padding: 0.25rem 0.9rem; border-radius: 99px;
+    background: var(--accent-dim); color: var(--selo); font-size: 0.88rem; font-weight: 600;
+  }
+  .premio h1, .condicao { text-wrap: balance; }
+  .condicao { margin-top: 0.65rem; font-size: 0.88rem; line-height: 1.45; color: var(--text-2); }
 
   .acoes { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.75rem; }
   .btn {
@@ -127,8 +137,10 @@
   <header class="hero">
     <div class="wrap">
       <img class="logo" src="/icon.png" width="84" height="84" alt="Ícone do ShopNow">
-      <h1>Baixe o ShopNow</h1>
-      <p class="lead">A lista de compras da casa e a lista de presentes, no mesmo app.</p>
+      <div id="topo">
+        <h1>Baixe o ShopNow</h1>
+        <p class="lead">A lista de compras da casa e a lista de presentes, no mesmo app.</p>
+      </div>
 
       <div class="acoes" id="acoes">
         <a class="btn" id="btn-ios" data-loja="ios" href="https://apps.apple.com/app/apple-store/id6802871488?pt=129324162&amp;ct=site&amp;mt=8">Baixar na App Store</a>
@@ -397,6 +409,22 @@ var ShopNowBaixar = (function () {
     }
   } catch (e) {}
 })();
+</script>
+<script>
+/* CHAMADA-INICIO */
+// Campanha de indicacao: o topo de hoje fica no HTML e volta sozinho no fim do prazo.
+(function () {
+  try {
+    var topo = document.getElementById('topo');
+    if (!topo || Date.now() >= Date.parse('2027-01-12T17:00:00-03:00')) return;
+    topo.innerHTML = '<div class="premio"><span class="selo">Até 12/01, às 17h</span>' +
+      '<h1>Baixe e concorra a R$&nbsp;500,00 em compras</h1>' +
+      '<p class="condicao">Indique seus amigos, faça pelo menos uma compra pelo ShopNow e dispute o prêmio! ' +
+      'Vence quem tiver mais indicações válidas: mínimo 10 downloads e cadastro dos usuários, com seu código rastreável. ' +
+      'Consulte o regulamento no app.</p></div>';
+  } catch (e) {}
+})();
+/* CHAMADA-FIM */
 </script>
 <noscript><style>.copiar{display:none}</style></noscript>
 </body>
